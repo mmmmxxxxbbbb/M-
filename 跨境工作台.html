@@ -14,11 +14,83 @@ button:disabled{opacity:.5;cursor:not-allowed}.field input[type=range]{padding:0
 #memoHandle{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--accent);color:var(--onaccent);cursor:move;touch-action:none;user-select:none;flex-shrink:0}#memoHandle button{padding:4px 8px;min-width:30px;border:0;background:transparent;color:inherit}#memoClose{font-size:22px}.memo-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 10px;flex-shrink:0}.memo-tools select,.memo-tools button,.memo-tools input{font-size:12px;padding:5px}.memo-tools input{width:58px}.memo-hint{font-size:11px;opacity:.75}#memoText,#memoReader{box-sizing:border-box;flex:1;min-height:55px;margin:6px 10px;width:calc(100% - 20px);padding:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:8px;background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);resize:none}#memoPages{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;font-size:12px}#memoPages button{padding:5px 10px}#memoStatus{font-size:11px;padding:5px 12px 10px;min-height:18px}#memoBall{position:fixed;z-index:80;border:1px solid var(--accent);background:var(--panel);color:var(--ink);box-shadow:0 4px 18px #0003;border-radius:18px;width:50px;height:50px;padding:0;font-size:25px;touch-action:none;cursor:grab}
 header>.actions{gap:10px;align-items:center}header>.actions>button{position:relative;padding:11px 16px;border-radius:12px;font-weight:700;letter-spacing:.02em;border:1px solid color-mix(in srgb,var(--onheading) 42%,transparent);color:var(--onheading);background:linear-gradient(155deg,color-mix(in srgb,var(--heading) 64%,var(--onheading)) 0%,color-mix(in srgb,var(--heading) 90%,var(--accent)) 100%);box-shadow:inset 0 1px 0 #ffffff55,0 4px 10px #0004;transition:transform .15s,box-shadow .15s,filter .15s}header>.actions>button:hover{transform:translateY(-2px);filter:brightness(1.14);box-shadow:inset 0 1px 0 #ffffff66,0 7px 15px #0005}header>.actions>button:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #0004}header>.actions>button.primary{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 82%,white),var(--accent));color:var(--onaccent);border-color:color-mix(in srgb,var(--accent) 50%,white)}header>.actions>button:focus-visible{outline:3px solid var(--onheading);outline-offset:3px}header>.actions>button:disabled{transform:none}
 #inlineNotice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom:2px solid var(--accent);background:var(--panel);position:sticky;left:0}#inlineNotice[hidden]{display:none}#inlineError{color:#c31928;font-weight:600;flex:1;min-width:150px}.inline-edit-row td{background:color-mix(in srgb,var(--accent) 8%,var(--panel));vertical-align:top;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)}.inline-cell-label{display:block;font-size:11px;white-space:normal;min-width:120px;max-width:210px;margin-bottom:6px}.inline-cell-label input{display:block;box-sizing:border-box;width:100%;min-width:120px;margin-top:4px;padding:9px;border:1px solid var(--accent);border-radius:7px;background:var(--panel);color:var(--ink);font-size:14px}.inline-row-actions{position:sticky;right:0;z-index:3;background:var(--panel)!important;min-width:160px}.inline-row-actions button{margin:0 4px 6px 0}.inline-edit-row td:first-child{z-index:4}
-</style><header><div><small>CROSS-BORDER · GLOBAL</small><h1>跨境利润工作台 <small style="font-size:14px">V0.0.14</small></h1><p>从定价到利润，每一笔费用都清楚。</p></div><div class="actions"><button id="memoOpen">备忘录</button><button id="themeBtn">界面配色</button><button id="updatesBtn">更新日志</button><button id="feesBtn">类目平台费率</button><button id="refreshRates">更新最新汇率</button><button id="ratesBtn">汇率设置</button><button id="dataManagerBtn" class="primary">数据管理</button><button hidden id="countryDataBtn">店铺 JSON 数据</button><button hidden id="backupBtn">备份数据</button><button hidden id="restoreBtn">恢复数据</button><button hidden id="portableBtn">保存含数据网页</button></div></header><main><section class="panel" style="padding:20px;margin-bottom:20px;border-top:4px solid #087e80"><h2 style="margin:0 0 10px">国家 / 地区工作区</h2><p class="notice">先选择国家和店铺，再管理类目、商品和平台费率。不同国家、不同店铺的数据独立。</p><div style="position:relative;max-width:520px"><button id="countryPickerBtn" aria-expanded="false" style="width:100%;text-align:left">选择国家/地区 ▾</button><div id="countryPicker" hidden style="background:white;border:1px solid #ccd8e0;border-radius:10px;padding:12px;margin-top:8px"><input id="countrySearch" type="search" placeholder="搜索中文、英文或国家代码，如 美国 / Japan / DE" aria-label="搜索国家地区" style="width:100%"><select id="countryResults" size="8" aria-label="国家地区搜索结果" style="width:100%;margin-top:10px"></select><p id="countryCount" class="notice"></p></div></div></section><section class="panel" style="padding:18px 20px;margin-bottom:20px"><label>当前店铺 <select id="shopSelect" aria-label="选择店铺"></select></label> <button id="newShop">新建店铺</button> <span id="shopInfo" class="notice"></span></section><div class="panel" style="padding:16px 20px;margin-bottom:20px"><div id="rateStatus" role="status"></div><small>来源：<a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a> · 最新公布参考汇率，非逐秒报价；仅请求汇率，不上传产品数据。</small></div><div class="notice" style="margin:0 0 18px">全球国家 / 店铺独立管理 · 表格导入前可校验预览 · 利润率统一按扣除全部成本及费用后的纯利润计算。</div><div id="countryRate" class="notice" style="margin-bottom:16px"></div><div class="cards"><div class="card"><span>当前筛选 · 产品数</span><strong id="count">0</strong></div><div class="card"><span>已完成测算</span><strong id="ready">0</strong></div><div class="card"><span>平均纯利润率</span><strong id="margin">—</strong></div><div class="card"><span>纯利润亏损产品</span><strong id="loss">0</strong></div></div><section class="panel"><div style="padding:18px 20px;background:#e8f5f3;border-bottom:1px solid #d4e9e5"><strong>平台费率 · 同类目 SKU 共用</strong><p style="font-size:14px">点击类目打开五项费率和合计弹窗，确认后统一更新该类目全部 SKU。</p><div class="actions" id="feeCategoryButtons"></div></div><div class="toolbar"><input id="search" type="search" placeholder="搜索 SKU / 中文名 / 产品系列" aria-label="搜索产品"><select id="category" aria-label="筛选类目"><option value="">全部类目</option></select><select id="family" aria-label="筛选产品系列"><option value="">全部产品系列</option></select><select id="site" aria-label="当前国家" hidden><option value="法国">法国</option></select><label><input type="checkbox" id="original"> 显示原价</label><label><input type="checkbox" id="details"> 展开费用明细</label><div style="flex:1"></div><button hidden id="csvBtn">导出表格 CSV</button><button class="primary" id="addBtn">＋ 新增产品</button></div><div id="inlineNotice" hidden></div><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty"><h2>开始你的第一笔利润测算</h2><p>先设置站点汇率，再新增产品。确认保存后，数据会显示在这里。</p><button class="primary" id="emptyAdd">新增产品</button></div></div><div class="foot">同一产品系列可包含多个 SKU，例如将不同尺寸都设为“床垫”，在产品系列筛选中统一查看。<br>主表默认隐藏原价；原价仍保留，可在编辑中修改。调整后价格留空或等于原价时显示白色“不变（不打折）”；低于原价为折扣，高于原价显示红色涨价。<br>券后实收 = 调整后价格 − 优惠券（不填按0）；价格变动按券后实收与原价比较。纯利润 = 券后实收RMB − 供货价 − 头程 − 商品部手续费 − 平台费用（五项费率合计）− 运费总和 − 每单额外付费RMB。纯利润率 = 纯利润 ÷ 券后实收RMB；正利润时保本ROI = 1 ÷ 纯利润率，零利润或亏损时不具备正数保本ROI。</div></section><div class="notice" id="storage">数据自动保存在当前浏览器中；建议定期备份。更换浏览器或移动网页时，可恢复 JSON 备份，或使用“保存含数据网页”。</div></main>
-<dialog id="updatesDialog"><div class="modalhead"><h2>V0.0.14 更新说明</h2><button id="updatesClose" style="color:#c62828;font-size:24px" aria-label="关闭更新说明">×</button></div><div class="formbody"><ul><li>新增非必填优惠券栏，位于调整后价格与价格变动之间；价格变动显示优惠券抵扣，纯利润和费率按券后实收计算。</li><li>标准表格、CSV与JSON支持优惠券，旧数据不填时按0处理。</li><li>新增悬浮备忘录：手动编辑、导入TXT、滚动或分页阅读、字号调节，记住阅读位置。</li><li>备忘录可拖动、调整尺寸、收起为小本子图标，也可关闭并由顶部重新打开；颜色跟随主题。</li><li>完整备份包含备忘录内容、位置、尺寸及关闭状态；普通版与空白版同步更新。</li><li>现有商品支持在表格内直接修改，实时试算利润，保存或取消；原价及费用明细在编辑时临时展开。</li><li>顶部按钮增加渐变材质、描边和立体阴影，跟随主题与自定义配色。</li></ul></div><div class="modalfoot"><button class="primary" id="updatesConfirm">确认，已阅读</button></div></dialog><dialog id="themeDialog"><form id="themeForm"><div class="modalhead"><h2>界面配色</h2><button type="button" data-close="themeDialog">取消</button></div><div class="formbody"><label class="field">预设主题<select id="themePreset"><option value="slate">深蓝灰</option><option value="violet">雾紫</option><option value="forest">青绿</option></select></label><div id="themeFields" class="grid" style="margin-top:18px"></div><div class="grid"><label class="field">全页面背景图片<input id="backgroundFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="field">背景铺设方式<select id="backgroundFit"><option value="cover">铺满页面</option><option value="contain">完整显示</option><option value="repeat">平铺</option></select></label><label class="field">面板不透明度（文字不变）<input id="surfaceOpacity" type="range" min="25" max="100" value="96"><output id="opacityValue">96%</output></label></div><button type="button" id="backgroundRemove">移除背景图片</button><p id="backgroundInfo"></p><div id="themePreview">主题颜色预览 · 自定义颜色与背景在保存后应用。</div></div><div class="modalfoot"><button type="button" id="themeReset">恢复默认</button><button class="primary">保存配色</button></div></form></dialog><dialog id="countryDataDialog"><div class="modalhead"><h2>按国家和店铺管理 JSON 数据</h2><button type="button" data-close="countryDataDialog">关闭</button></div><div class="formbody"><label class="field">国家<input id="jsonCountrySearch" type="search" placeholder="搜索国家/地区"><select id="jsonCountry"></select></label><p>先选择国家，再选择店铺JSON。文件名（不含.json）就是店铺名，例如“巴黎旗舰店.json”。不同文件名创建不同店铺，同名文件只更新对应店铺。</p><div class="actions"><button id="exportCountry">导出当前店铺 JSON</button><button id="importCountry">选择该国家 JSON 文件</button></div><p class="notice">导入只替换所选国家下同名店铺的商品和费率，其他店铺不受影响。文件中的国家必须匹配。浏览器不能静默读取任意本地文件，每次换文件需手动选择。</p><p id="countryDataInfo" class="notice"></p></div></dialog><input id="countryJsonFile" type="file" accept=".json,application/json" hidden><dialog id="feesDialog"><form id="feesForm"><div class="modalhead"><h2>按店铺和类目设置平台费率</h2><button type="button" data-close="feesDialog">关闭</button></div><div class="formbody"><label class="field">商品类目<select id="feeCategory"></select></label><p>当前国家、当前店铺内，同类目的SKU共用费率；不同店铺互不影响。填写 9 代表 9%。</p><div class="grid" id="feeFields"></div><div class="preview" id="feeTotal"></div><p id="feeAffected" class="notice"></p></div><div class="modalfoot"><button type="button" data-close="feesDialog">取消</button><button class="primary">确认并更新该类目</button></div></form></dialog>
+#memoPanel{overflow:auto;min-width:min(300px,100vw);min-height:min(350px,100dvh)}
+#memoHandle{position:sticky;top:0;z-index:1}
+#memoPanel button[hidden]{display:none!important}
+#memoPanel .memo-tools{padding-block:4px}
+#memoPanel .memo-actions{font-size:12px;line-height:1.55}
+#memoPanel #memoClear{color:#b51c2d;border-color:#dc8491;background:#fff2f3}
+#memoPanel #memoStatus{font-size:12px;line-height:1.55;padding:6px 12px 12px;overflow-wrap:anywhere;flex-shrink:0}
+#memoPanel #memoStatus[data-error="1"]{color:#a41425;background:#fff0f2;font-weight:600}
+#memoPanel #memoJump{font-size:12px;width:7ch;text-align:center;padding:4px}
+#memoPanel #memoReader,#memoPanel #memoText{min-height:84px;overscroll-behavior:contain}
+#memoPanel .memo-jump{display:flex;align-items:center;gap:4px}
+#memoPanel .memo-hint{display:none}
+/* V15 desk */
+:root{--line:color-mix(in srgb,var(--ink) 13%,var(--panel));--sub:color-mix(in srgb,var(--ink) 69%,var(--panel));--tint:color-mix(in srgb,var(--accent) 7%,var(--panel));--link:color-mix(in srgb,var(--accent) 84%,var(--ink));--pos:color-mix(in srgb,#05976e 80%,var(--ink));--neg:color-mix(in srgb,#ef384f 84%,var(--ink));--warn:color-mix(in srgb,#df8b13 79%,var(--ink));font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{min-height:100vh}a,.link-btn{color:var(--link)}
+button,input,select{border-color:var(--line);border-radius:8px;line-height:1.45;padding:8px 12px;font-size:14px}button:hover,button:focus-visible{background:var(--tint);border-color:var(--accent)}button.primary:hover{background:color-mix(in srgb,var(--accent) 90%,var(--ink))}button:focus-visible,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:2px}button svg{vertical-align:-3px;margin-right:6px;pointer-events:none}
+input[type=checkbox]{accent-color:var(--accent);cursor:pointer;vertical-align:-2px;width:15px;height:15px;margin:0 4px 0 0}
+header{padding:18px max(3.2vw,24px);gap:14px;flex-wrap:wrap;background-image:radial-gradient(ellipse at 18% 120%,color-mix(in srgb,var(--accent) 29%,transparent),transparent 62%)}.brand,.pair,.heading-line,.rate-part,.minor,.scopebar,.fee-strip,.pages,.summary-pair,.parts,#simulateSummary{display:flex;align-items:center;gap:10px}.brand{gap:13px}.brand svg{flex-shrink:0}.brand h1{font-size:21px;letter-spacing:.03em;margin:2px 0 0}.brand h1 span{font-size:11px;opacity:.8;font-weight:500;letter-spacing:0}.brand small{font-size:10px;font-weight:600;opacity:.77;letter-spacing:2.1px}
+header>.actions>button{padding:9px 13px;font-size:13px;letter-spacing:0;border-color:color-mix(in srgb,var(--onheading) 24%,transparent);border-radius:9px;box-shadow:0 2px 4px #0001,inset 0 1px #ffffff18;background:linear-gradient(170deg,color-mix(in srgb,var(--onheading) 15%,var(--heading)),color-mix(in srgb,var(--onheading) 7%,var(--heading)))}
+main{padding:20px max(3.2vw,24px) 28px}.panel{border-color:var(--line);box-shadow:0 3px 8px #11284c04,0 1px 2px #11284c06}.scopebar{position:relative;z-index:6;overflow:visible;padding:13px 20px;gap:24px;flex-wrap:wrap}.scope-part{position:relative;display:flex;gap:12px;align-items:center}.over,.minor,#rateStatus,.notice,#priceScope,.pages,.metric>small,.monitor button>small,.parts,.breakdown>small,.heading-line h2 span,.fee-strip{color:var(--sub);font-size:13px;opacity:1}.scope-part:nth-child(2){border-left:1px solid var(--line);padding-left:24px}.scope-part select,#countryPickerBtn{font-weight:600;max-width:230px}#newShop{padding:8px 9px}#countryPicker{position:absolute;top:calc(100% + 10px);left:-8px;width:min(370px,85vw);box-shadow:0 14px 42px #0f172a29;border-radius:12px;border:1px solid var(--line);padding:14px}#countryPicker input,#countryPicker select,#storeQuery{width:100%;max-width:none;margin-bottom:10px}#countryPicker option{padding:6px}
+.rate-part{margin-left:auto;justify-content:flex-end;flex:1;min-width:355px}#rateStatus{line-height:1.65;text-align:right;font-size:12px}.rate-part .pair{flex-shrink:0;gap:6px}.rate-part button{font-size:12px;padding:8px 10px}
+.heading-line,.minor{justify-content:space-between;flex-wrap:wrap}.heading-line{margin:18px 0 10px}.heading-line h2{font-size:17px;margin:0;display:flex;align-items:center;gap:11px}.heading-line h2 span{font-weight:400}.heading-line button{font-size:13px;font-weight:600}#targetButton{color:var(--link);border:1px solid color-mix(in srgb,var(--accent) 23%,var(--panel));padding:7px 12px}#targetButton svg:last-child{width:13px;margin:0 0 0 10px}
+.monitor{display:grid;grid-template-columns:1.3fr repeat(4,1fr);padding:7px;gap:4px}.monitor button{border:1px solid transparent;text-align:left;background:transparent;padding:12px clamp(14px,1.6vw,32px);border-radius:10px;display:grid;align-content:center;position:relative;gap:5px}.monitor button:hover{background:var(--tint)}.monitor button[aria-pressed=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 27%,var(--panel))}.metric:not([aria-pressed=true]):before{content:'';position:absolute;left:-3px;top:16%;bottom:16%;width:1px;background:var(--line)}.monitor button>span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.monitor strong{font:650 29px/1.15 "Segoe UI",sans-serif;letter-spacing:-.7px}.monitor strong small{font:12px "Microsoft YaHei";color:var(--sub)}.monitor button>small{font-size:12px}.metric i,.parts i{width:9px;height:9px;display:inline-block;border-radius:3px}.c-ok{background:#10a47b}.c-loss{background:#ec5362}.c-missing{background:#93a0b6}.c-low{background:#eba537}.distribution{display:flex;gap:2px;height:6px;overflow:hidden;border-radius:4px;background:var(--line)}.distribution i{min-width:0}.distribution i[style="width:0%"]{display:none}.s-ok,.good,.g-ok strong{color:var(--pos)}.s-loss,.bad,.g-loss strong{color:var(--neg)}.s-low,.g-low strong{color:var(--warn)}.s-missing{color:var(--sub)}
+.inventory{margin-top:20px}.inventory .heading-line{margin:0;padding:16px 18px 12px}.link-btn,.row-delete,.quote-link{background:transparent;color:var(--link);border:0;font-size:13px;padding:5px 6px}.link-btn:hover,.quote-link:hover{text-decoration:underline}#clearFilters{font-weight:400;font-size:12px}.toolbar{background:transparent;padding:0 18px 12px;gap:9px}.toolbar input[type=search]{width:clamp(170px,19vw,370px)}.toolbar select,.toolbar input,.toolbar button,.toolbar label{font-size:13px}.toolbar select{max-width:205px}.flags{margin-left:auto;gap:16px}.flags label{white-space:nowrap;cursor:pointer}.fee-strip{border-top:1px solid var(--line);padding:9px 18px;gap:10px;font-size:12px;flex-wrap:wrap}.fee-strip button{font-size:12px;padding:4px 10px}.fee-strip #feesBtn{font-weight:600;border:0;background:transparent;padding-left:0}.fee-pill{border-radius:6px;color:var(--link);background:var(--tint);border-color:transparent}.fee-pill:hover{border-color:var(--accent)}#selectionInfo{margin-left:auto;color:var(--link);font-weight:bold}
+#productGrid{font-size:13px}#productGrid th,#productGrid td{padding:12px 10px;border-color:var(--line)}#productGrid th{font-size:12px;background:color-mix(in srgb,var(--ink) 5%,var(--panel));color:var(--sub);z-index:4;border-top:1px solid var(--line)}#productGrid th small{font-size:10px}#productGrid td small,#simRows td small{display:block;color:var(--sub);opacity:1;margin-top:3px;font-size:11px}#productGrid th:first-child,#productGrid td:first-child{padding-left:16px}#productGrid th:first-child,#productGrid th:last-child{z-index:5}#productGrid td:first-child,#productGrid td:last-child{background:var(--panel)}#productGrid :is(th,td):last-child{position:sticky;right:0;border-left:1px solid var(--line);text-align:center}#productGrid td:last-child{z-index:2}#productGrid tr:hover td{background:var(--tint)}.idCell{display:flex;align-items:center;gap:7px}.idCell button{max-width:clamp(150px,14vw,270px);white-space:normal;word-break:break-word;background:transparent;border:0;text-align:left;font-size:13px;padding:0}.idCell button:hover strong{color:var(--link)}.idCell input{flex-shrink:0}#productGrid .tag{font-size:11px;display:inline-block;padding:3px 7px}.row-delete{color:var(--sub);padding:5px}.row-delete:hover{color:var(--neg)}.row-delete svg{margin:0}.quote-link{border-bottom:1px dashed color-mix(in srgb,var(--accent) 40%,transparent);border-radius:0;font-weight:600;padding:2px 0}.minor{margin-top:16px;font-size:12px}.minor #storage{margin:0}.pages{justify-content:flex-end;padding:10px 18px}.pages button{font-size:12px;padding:5px 9px}
+dialog{background:color-mix(in srgb,var(--panel) max(86%,var(--surface-alpha)),transparent);color:var(--ink);border:1px solid var(--line)}dialog .modalhead,dialog .modalfoot{border-color:var(--line);padding:17px 22px;gap:12px;flex-wrap:wrap}dialog .modalhead h2{font-size:18px;overflow-wrap:anywhere}dialog .formbody{padding:20px 22px}dialog .modalfoot{background:var(--panel);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:6}.small-dialog{width:min(540px,94vw)}#updatesClose{font-size:24px;color:var(--neg);padding:0 9px}.release-title{font-size:18px;font-weight:700;color:var(--link)}.release-list{padding-left:22px;line-height:1.75;color:var(--sub);margin-bottom:0}.release-list li{margin-top:10px;padding-left:5px}.release-list b{color:var(--ink);margin-right:8px}
+#priceDialog{width:min(1040px,96vw)}#priceScope{display:block;margin-top:6px}.quote-form{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:end;gap:15px}.quote-form label:last-child{padding:8px 0}#oneProduct:empty{display:none}.breakdown{background:var(--tint);padding:16px;border-radius:10px;margin-bottom:18px}.summary-pair,.parts{flex-wrap:wrap;justify-content:space-between;gap:10px}.summary-pair b{font-size:17px;display:block;margin-top:5px}.costbar{height:11px;margin:16px 0 10px}.parts i{margin-right:5px}.parts b{color:var(--ink)}.breakdown>small{font-size:12px;display:block;margin-top:12px}#simulateSummary{margin:18px 0 10px;gap:20px;flex-wrap:wrap}#simRows{max-height:36vh;border:1px solid var(--line);border-radius:9px}#simRows th,#simRows td,#storesList td,#storesList th{font-size:13px;padding:10px 12px;border-color:var(--line)}#simRows td:first-child{white-space:normal;max-width:205px;overflow-wrap:anywhere}#simRows td small{margin:0 0 3px}#simRows th,#simRows td:first-child,#storesList th,#storesList td:first-child{background:var(--panel)}#simError,#targetErr{color:var(--neg);font-weight:bold;margin-right:auto}.toast{z-index:99}#simRows td.bad[colspan]{white-space:normal;text-align:left}.empty{color:var(--sub)}
+@media(max-width:1100px){header{padding:15px 20px}main{padding:16px 18px}.rate-part{width:100%;flex-basis:100%;justify-content:space-between;min-width:0}#rateStatus{text-align:left}.scopebar{gap:12px}.monitor button{padding:10px}.flags{margin-left:0}.flags label{font-size:12px}.toolbar{gap:8px}.scope-part:nth-child(2){padding-left:12px}header>.actions{gap:7px}header>.actions>button{font-size:12px;padding:8px}.monitor strong{font-size:24px}}
+@media(max-width:740px){main{padding:12px}header{padding:14px;gap:12px}.brand h1{font-size:19px}.scopebar{padding:12px}.scope-part,.rate-part{flex-wrap:wrap;gap:8px}.scope-part:nth-child(2){border:0;padding-left:0}.monitor{grid-template-columns:1fr 1fr}.monitor button:first-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:center}.monitor button:first-child strong{text-align:right}.monitor button:first-child small{text-align:right}.inventory .heading-line,.toolbar,.fee-strip{padding:10px}.inventory .actions{gap:6px}.inventory .actions button{font-size:12px;padding:7px}.toolbar input[type=search]{width:100%}.toolbar select{max-width:100%;flex:1}.flags{width:100%;justify-content:space-between}.quote-form{grid-template-columns:1fr 1fr}.quote-form label:last-child{grid-column:1/-1}#productGrid :is(td,th):last-child,#gridScroll.editing #productGrid :is(td,th):first-child{position:static}#productGrid .idCell button{max-width:107px}#productGrid th,#productGrid td{padding:9px 7px}dialog .formbody,dialog .modalhead,dialog .modalfoot{padding:12px}.modalfoot button{font-size:13px}.minor span{width:100%}.minor{line-height:1.7}.heading-line{gap:8px}.heading-line h2{font-size:15px}.heading-line h2 span{font-size:11px}.heading-line #targetButton{font-size:12px;padding:6px}.scope-part .over{min-width:70px}.summary-pair{font-size:12px}.summary-pair b{font-size:14px}}
+
+
+#simRows th small{display:block;color:var(--sub);font-weight:400;font-size:11px;margin-top:3px}#memoBall{width:42px;height:42px;border-radius:14px;font-size:21px}main>.heading-line{padding-right:36px}@media(max-width:740px){main>.heading-line{padding-right:0}.toast{max-width:90vw;width:max-content}}
+</style><header>
+<div class="brand"><svg viewBox="0 0 42 42" width="42" height="42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="currentColor" opacity=".12"/><path d="M9 29l8-10 6 4 10-12m-8 0h8v8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 33h20" stroke="currentColor" opacity=".45" stroke-width="2"/></svg><div><small>CROSS-BORDER · GLOBAL</small><h1>跨境利润工作台 <span>V0.0.15</span></h1></div></div>
+<div class="actions"><button id="allStores" data-icon="stores">全部店铺</button><button id="memoOpen" data-icon="note">备忘录</button><button id="themeBtn" data-icon="theme">主题与背景</button><button id="updatesBtn" data-icon="history">更新日志</button><button id="dataManagerBtn" data-icon="data" class="primary">数据管理</button><button hidden id="countryDataBtn"></button><button hidden id="backupBtn"></button><button hidden id="restoreBtn"></button><button hidden id="portableBtn"></button></div>
+</header>
+<main>
+<section class="scopebar panel">
+<div class="scope-part"><span class="over">国家 / 地区</span><button id="countryPickerBtn" aria-expanded="false">选择国家 ▾</button><div id="countryPicker" hidden><input id="countrySearch" type="search" placeholder="搜索中文、英文或国家代码" aria-label="搜索国家地区"><select id="countryResults" size="8" aria-label="国家地区搜索结果"></select><small id="countryCount"></small></div></div>
+<div class="scope-part"><span class="over">当前店铺</span><div class="pair"><select id="shopSelect" aria-label="选择店铺"></select><button id="newShop" aria-label="新建店铺" title="新建店铺">＋</button></div><span id="shopInfo" hidden></span></div>
+<div class="rate-part"><div id="rateStatus" role="status"></div><div class="pair"><button id="refreshRates" data-icon="refresh">刷新汇率</button><button id="ratesBtn">汇率设置</button></div><span hidden id="countryRate"></span></div>
+</section>
+<div class="heading-line"><h2>利润概览 <span id="baseCount"></span></h2><button id="targetButton" data-icon="target"></button></div>
+<section class="panel monitor" id="monitor" aria-label="按利润状态筛选"></section>
+<section class="panel inventory">
+<div class="heading-line"><div class="pair"><h2>商品明细 <span id="count"></span></h2><button id="clearFilters" class="link-btn">重置筛选</button></div>
+<div class="actions"><button id="undoPrice" hidden>撤销上次调价</button><button id="batchPrice" data-icon="sliders">批量调价</button><button id="addBtn" class="primary">＋ 新增产品</button></div></div>
+<div class="toolbar"><input id="search" type="search" placeholder="搜索 SKU、中文名或策略" aria-label="搜索产品"><select id="category" aria-label="筛选类目"><option value="">全部类目</option></select><select id="family" aria-label="筛选产品系列"><option value="">全部产品系列</option></select><select id="site" aria-label="当前国家" hidden><option value="法国">法国</option></select>
+<select id="orderBy" aria-label="商品排序"><option value="default">默认排序</option><option value="low">纯利润率从低到高</option><option value="high">纯利润率从高到低</option><option value="profit">纯利润从低到高</option><option value="gap">目标差价从大到小</option><option value="sku">SKU 编码升序</option></select>
+<div class="pair flags"><label><input type="checkbox" id="original"> 原价</label><label><input type="checkbox" id="details"> 费用明细</label><button id="csvBtn" data-icon="export">导出 CSV</button></div></div>
+<div class="fee-strip"><button id="feesBtn">类目费率</button><div id="feeCategoryButtons" class="actions"></div><span id="selectionInfo"></span></div>
+<div id="inlineNotice" hidden></div>
+<div class="scroll" id="gridScroll"><table id="productGrid"><thead id="thead"></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty"><h2>暂无商品</h2><p id="emptyMessage"></p><button class="primary" id="emptyAdd">新增产品</button><button id="emptyImport">数据管理</button></div></div>
+<div id="pager" class="pages"></div>
+</section>
+<div class="minor"><span id="storage">数据保存在本机浏览器，换电脑前请从「数据管理」下载全部店铺数据。</span><span>参考汇率来自 <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a>，非逐秒报价。</span></div>
+</main>
+<dialog id="targetDialog" class="small-dialog"><form id="targetForm"><div class="modalhead"><h2>店铺目标纯利润率</h2><button type="button" data-close="targetDialog">取消</button></div><div class="formbody"><label class="field"><span id="targetContext"></span><input id="targetInput" type="number" step="0.01" min="0" max="99.99" required></label><p class="notice">填写 15 表示 15%。仅用于本店达标筛选和售价建议，保存目标不会改价。</p><div id="targetErr" class="bad" role="alert"></div></div><div class="modalfoot"><button class="primary">保存目标</button></div></form></dialog>
+<dialog id="storeDialog"><div class="modalhead"><h2>全部店铺</h2><button data-close="storeDialog">关闭</button></div><div class="formbody"><input type="search" placeholder="搜索国家、店铺或 SKU" aria-label="搜索全部店铺" id="storeQuery"><p class="notice">统计各店全部商品，按各自的目标判断达标。点击店铺名进入该店。</p><div id="storesList" class="scroll"></div></div></dialog>
+<dialog id="priceDialog"><div class="modalhead"><div><h2 id="priceTitle"></h2><small id="priceScope"></small></div><button data-close="priceDialog">关闭</button></div>
+<div class="formbody"><div id="oneProduct"></div>
+<div class="quote-form"><label class="field">试算方式<select id="priceMode"><option value="target">按目标纯利润率反推</option><option value="percent">按百分比调价</option><option value="delta">按金额调价</option><option value="coupon">统一设置优惠券</option></select></label><label class="field"><span id="valueLabel">目标纯利润率（%）</span><input type="number" step="any" id="priceValue"></label><label id="raiseOnlyWrap"><input id="raiseOnly" type="checkbox" checked> 已达标商品维持当前售价</label></div>
+<div class="notice" id="priceTip"></div><div id="simulateSummary"></div><div class="scroll" id="simRows"></div><div class="pages" id="simPages"></div></div>
+<div class="modalfoot"><div id="simError" role="alert"></div><button id="simCsv">导出试算</button><button id="applyPrices" class="primary">确认调价</button></div></dialog>
+<dialog id="undoDialog" class="small-dialog"><div class="modalhead"><h2>撤销最近一次调价</h2><button data-close="undoDialog">取消</button></div><div class="formbody" id="undoText"></div><div class="modalfoot"><button id="undoConfirm" class="primary">确认撤销</button></div></dialog>
+
+<dialog id="updatesDialog" class="small-dialog"><div class="modalhead"><h2>V0.0.15 更新说明</h2><button id="updatesClose" aria-label="关闭更新说明">×</button></div><div class="formbody"><div class="release-title">从发现亏损到试算调价</div><ol class="release-list"><li><b>利润概览</b>点击亏损、未达标、已达标或待核对，直接查看对应商品。每家店可单独设置目标，默认 15%。</li><li><b>售价反推</b>点击商品名或「试算」，查看单件费用、保本价和目标售价，保留现有优惠券。</li><li><b>批量调价</b>勾选商品或使用筛选结果，按利润率、百分比、金额或优惠券试算。可导出方案，确认后能撤销本店最近一次调价。</li><li><b>全部店铺</b>跨国家搜索店铺和 SKU，比较各店利润率并直接切换。</li><li><b>长文备忘录</b>已保存的长文按需读取，支持分段浏览、跳页、清空和撤销清空。</li></ol></div><div class="modalfoot"><button class="primary" id="updatesConfirm">确认，已阅读</button></div></dialog>
+<dialog id="themeDialog"><form id="themeForm"><div class="modalhead"><h2>界面配色</h2><button type="button" data-close="themeDialog">取消</button></div><div class="formbody"><label class="field">预设主题<select id="themePreset"><option value="slate">深蓝灰</option><option value="violet">雾紫</option><option value="forest">青绿</option></select></label><div id="themeFields" class="grid" style="margin-top:18px"></div><div class="grid"><label class="field">全页面背景图片<input id="backgroundFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="field">背景铺设方式<select id="backgroundFit"><option value="cover">铺满页面</option><option value="contain">完整显示</option><option value="repeat">平铺</option></select></label><label class="field">面板不透明度（文字不变）<input id="surfaceOpacity" type="range" min="25" max="100" value="96"><output id="opacityValue">96%</output></label></div><button type="button" id="backgroundRemove">移除背景图片</button><p id="backgroundInfo"></p><div id="themePreview">主题颜色预览 · 自定义颜色与背景在保存后应用。</div></div><div class="modalfoot"><button type="button" id="themeReset">恢复默认</button><button class="primary">保存配色</button></div></form></dialog><dialog id="countryDataDialog"><div class="modalhead"><h2>按国家和店铺管理 JSON 数据</h2><button type="button" data-close="countryDataDialog">关闭</button></div><div class="formbody"><label class="field">国家<input id="jsonCountrySearch" type="search" placeholder="搜索国家/地区"><select id="jsonCountry"></select></label><p>先选择国家，再选择店铺JSON。文件名（不含.json）就是店铺名，例如“巴黎旗舰店.json”。不同文件名创建不同店铺，同名文件只更新对应店铺。</p><div class="actions"><button id="exportCountry">导出当前店铺 JSON</button><button id="importCountry">选择该国家 JSON 文件</button></div><p class="notice">导入只替换所选国家下同名店铺的商品和费率，其他店铺不受影响。文件中的国家必须匹配。浏览器不能静默读取任意本地文件，每次换文件需手动选择。</p><p id="countryDataInfo" class="notice"></p></div></dialog><input id="countryJsonFile" type="file" accept=".json,application/json" hidden><dialog id="feesDialog"><form id="feesForm"><div class="modalhead"><h2>按店铺和类目设置平台费率</h2><button type="button" data-close="feesDialog">关闭</button></div><div class="formbody"><label class="field">商品类目<select id="feeCategory"></select></label><p>当前国家、当前店铺内，同类目的SKU共用费率；不同店铺互不影响。填写 9 代表 9%。</p><div class="grid" id="feeFields"></div><div class="preview" id="feeTotal"></div><p id="feeAffected" class="notice"></p></div><div class="modalfoot"><button type="button" data-close="feesDialog">取消</button><button class="primary">确认并更新该类目</button></div></form></dialog>
 
 <dialog id="editor"><form id="form"><div class="modalhead"><h2 id="editTitle">新增产品</h2><button type="button" data-close="editor" aria-label="关闭">关闭</button></div><div class="formbody" id="fields"></div><div class="modalfoot"><span class="error" id="formError"></span><button type="button" data-close="editor">取消</button><button class="primary" type="submit">确认保存</button></div></form></dialog>
-<dialog id="rates"><form id="rateForm"><div class="modalhead"><h2>按币种设置汇率</h2><button type="button" data-close="rates">关闭</button></div><div class="formbody"><p>汇率策略仅用于当前店铺；实时模式共享同币种最新报价，固定模式独立保存。</p><label><input type="checkbox" id="autoRates"> 当前店铺使用最新参考汇率（关闭则固定）</label><p class="notice">要固定手填汇率，请关闭自动更新。断网时保留上次成功汇率，并显示数据日期。</p><div id="rateGrid"></div></div><div class="modalfoot"><button type="button" data-close="rates">取消</button><button class="primary">确认更新</button></div></form></dialog><input type="file" id="restore" accept=".json,application/json" hidden><div class="toast" id="toast" role="status"></div><aside id="memoPanel" hidden aria-label="悬浮备忘录"><div id="memoHandle"><strong>📒 备忘录</strong><span><button id="memoSmaller" title="缩小窗口" aria-label="缩小窗口">−</button><button id="memoLarger" title="放大窗口" aria-label="放大窗口">＋</button><button id="memoMin" title="收起为小本子" aria-label="收起">▁</button><button id="memoClose" title="关闭并记住状态，可从顶部重新打开" aria-label="关闭备忘录">×</button></span></div><div class="memo-tools"><select id="memoView" aria-label="备忘录模式"><option value="edit">编辑文字</option><option value="scroll">滚动阅读</option><option value="pages">分页阅读</option></select><label>字号 <input id="memoFont" type="number" min="12" max="30" value="16" aria-label="备忘录字号"></label><button id="memoTxt">导入TXT</button><button id="memoDownload">下载TXT</button></div><div class="memo-tools"><select id="memoEncoding" aria-label="TXT编码"><option value="utf-8">UTF-8</option><option value="gb18030">GBK / GB18030</option><option value="utf-16le">UTF-16</option></select><select id="memoImportMode" aria-label="TXT导入方式"><option value="append">追加到末尾</option><option value="replace">替换内容</option></select><span class="memo-hint">拖动标题移动 · 右下角调整大小</span></div><textarea id="memoText" aria-label="备忘录内容" placeholder="写下提醒、运营计划或待办事项…"></textarea><div id="memoReader" tabindex="0" hidden aria-label="阅读内容"></div><div id="memoPages" hidden><button id="memoPrev">上一页</button><span id="memoPageCount"></span><button id="memoNext">下一页</button></div><div id="memoStatus" role="status"></div><input id="memoFile" type="file" accept=".txt,text/plain" hidden></aside>
+<dialog id="rates"><form id="rateForm"><div class="modalhead"><h2>按币种设置汇率</h2><button type="button" data-close="rates">关闭</button></div><div class="formbody"><p>汇率策略仅用于当前店铺；实时模式共享同币种最新报价，固定模式独立保存。</p><label><input type="checkbox" id="autoRates"> 当前店铺使用最新参考汇率（关闭则固定）</label><p class="notice">要固定手填汇率，请关闭自动更新。断网时保留上次成功汇率，并显示数据日期。</p><div id="rateGrid"></div></div><div class="modalfoot"><button type="button" data-close="rates">取消</button><button class="primary">确认更新</button></div></form></dialog><input type="file" id="restore" accept=".json,application/json" hidden><div class="toast" id="toast" role="status"></div><aside id="memoPanel" hidden aria-label="悬浮备忘录"><div id="memoHandle"><strong>📒 备忘录</strong><span><button id="memoSmaller" title="缩小窗口" aria-label="缩小窗口">−</button><button id="memoLarger" title="放大窗口" aria-label="放大窗口">＋</button><button id="memoMin" title="收起为小本子" aria-label="收起">▁</button><button id="memoClose" title="关闭并记住状态，可从顶部重新打开" aria-label="关闭备忘录">×</button></span></div><div class="memo-tools"><select id="memoView" aria-label="备忘录模式"><option value="edit">编辑文字</option><option value="scroll">滚动阅读</option><option value="pages">分页阅读</option></select><label>字号 <input id="memoFont" type="number" min="12" max="30" value="16" aria-label="备忘录字号"></label><button id="memoTxt">导入TXT</button><button id="memoDownload">下载TXT</button></div><div class="memo-tools"><select id="memoEncoding" aria-label="TXT编码"><option value="utf-8">UTF-8</option><option value="gb18030">GBK / GB18030</option><option value="utf-16le">UTF-16</option></select><select id="memoImportMode" aria-label="TXT导入方式"><option value="append">追加到末尾</option><option value="replace">替换内容</option></select><span class="memo-hint">拖动标题移动 · 右下角调整大小</span></div><div class="memo-tools memo-actions">
+  <button id="memoLoad" class="primary" hidden>读取正文</button>
+  <button id="memoClear">清空</button>
+  <button id="memoUndo" hidden>撤销清空</button>
+  <span id="memoModeHint"></span>
+</div>
+<textarea id="memoText" aria-label="备忘录内容" placeholder="写下提醒、运营计划或待办事项…"></textarea><div id="memoReader" tabindex="0" hidden aria-label="阅读内容"></div><div id="memoPages" hidden><button id="memoPrev">上一页</button><label class="memo-jump">第 <input type="number" step="1" min="1" id="memoJump" aria-label="跳转备忘录页码"> <span id="memoPageCount"></span></label><button id="memoNext">下一页</button></div><div id="memoStatus" role="status"></div><input id="memoFile" type="file" accept=".txt,text/plain" hidden></aside>
 <button id="memoBall" hidden aria-label="打开备忘录，拖动可移动" title="打开备忘录 · 可拖动">📒</button>
 <section id="v13dataDialogs">
 <dialog id="dataManager"><div class="modalhead"><h2>数据管理</h2><button data-close="dataManager">关闭</button></div><div class="formbody"><p id="dataScope" class="preview"></p><h3>当前店铺 · JSON</h3><div class="actions"><button id="dmExportShop">下载当前店铺数据</button><button id="dmImportShop">导入当前店铺数据</button></div><h3>全部店铺与个人设置 · JSON</h3><div class="actions"><button id="dmExportAll">下载全部店铺数据</button><button id="dmImportAll">导入全部店铺数据</button><button id="dmUndo">恢复上次导入前备份</button></div><p class="notice">完整备份包含商品、店铺费用、汇率策略、主题、背景图、备忘录和显示偏好。恢复前会预览并再次备份。</p><h3>Excel与其他表格</h3><div class="actions"><button id="dmTemplate">下载当前店铺标准表格</button><button id="dmBlank">下载空白标准表格</button><button id="dmTables" class="primary">导入表格</button></div><p class="notice">支持 XLSX / XLS / CSV / TSV / ODS。多国家、多店铺可放在同一文件；非标准表格需确认字段和金额口径。仅读取公式的已保存结果，不执行公式、宏或外部链接。</p><h3>其他导出</h3><div class="actions"><button id="dmCsv">下载当前筛选CSV</button><button id="dmHtml">保存含数据网页</button></div><p id="dataMessage" role="status"></p></div></dialog>
@@ -52,6 +124,7 @@ a=bw(aw(t.messages[0].data)[1][0].data);n=Pw({deps:[1],location:r[a].location,ty
 t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="array";return R(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return Ek(Ug(e,t),t);case"slk":;case"sylk":return Ek(Ql.from_sheet(e.Sheets[e.SheetNames[n]],t,e),t);case"htm":;case"html":return Ek(Sb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return Ck(Uk(e.Sheets[e.SheetNames[n]],t),t);case"csv":return Ek(Mk(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return Ek(eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return _k(ql.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return Ek(to.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return Ek(Ko(e.Sheets[e.SheetNames[n]],t),t);case"eth":return Ek(ro.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return Ek(Hb(e,t),t);case"wk1":return _k(no.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return _k(no.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return _k(kb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return yk(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return kk(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function Ok(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function Ik(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return xk(e,a)}function Rk(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return Sk(e,a)}function Nk(e,r,t,a){var n=t||{};n.type="file";n.file=e;Ok(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return er.writeFile(e,xk(r,n),i)}function Fk(e,r,t,a,n,i,s){var f=Wa(t);var l=s.defval,o=s.raw||!Object.prototype.hasOwnProperty.call(s,"raw");var c=true,h=e["!data"]!=null;var u=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(u,"__rowNum__",{value:t,enumerable:false})}catch(d){u.__rowNum__=t}else u.__rowNum__=t}if(!h||e["!data"][t])for(var v=r.s.c;v<=r.e.c;++v){var p=h?(e["!data"][t]||[])[v]:e[a[v]+f];if(p==null||p.t===undefined){if(l===undefined)continue;if(i[v]!=null){u[i[v]]=l}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"b":;case"n":if(!p.z||!Le(p.z))break;m=vr(m);if(typeof m=="number")break;case"d":if(!(s&&(s.UTC||s.raw===false)))m=Fr(new Date(m));break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)u[i[v]]=null;else if(l!==undefined)u[i[v]]=l;else if(o&&m===null)u[i[v]]=null;else continue}else{u[i[v]]=(p.t==="n"&&typeof s.rawNumbers==="boolean"?s.rawNumbers:o)?m:tn(p,m,s)}if(m!=null)c=false}}return{row:u,isempty:c}}function Dk(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var l={s:{r:0,c:0},e:{r:0,c:0}};var o=r||{};var c=o.range!=null?o.range:e["!ref"];if(o.header===1)a=1;else if(o.header==="A")a=2;else if(Array.isArray(o.header))a=3;else if(o.header==null)a=0;switch(typeof c){case"string":l=en(c);break;case"number":l=en(e["!ref"]);l.s.r=c;break;default:l=c;}if(a>0)n=0;var h=Wa(l.s.r);var u=[];var d=[];var v=0,p=0;var m=e["!data"]!=null;var g=l.s.r,b=0;var w={};if(m&&!e["!data"][g])e["!data"][g]=[];var k=o.skipHidden&&e["!cols"]||[];var A=o.skipHidden&&e["!rows"]||[];for(b=l.s.c;b<=l.e.c;++b){if((k[b]||{}).hidden)continue;u[b]=$a(b);t=m?e["!data"][g][b]:e[u[b]+h];switch(a){case 1:i[b]=b-l.s.c;break;case 2:i[b]=u[b];break;case 3:i[b]=o.header[b-l.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=tn(t,null,o);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[b]=f;}}for(g=l.s.r+n;g<=l.e.r;++g){if((A[g]||{}).hidden)continue;var T=Fk(e,l,g,u,a,i,o);if(T.isempty===false||(a===1?o.blankrows!==false:!!o.blankrows))d[v++]=T.row}d.length=v;return d}var Pk=/"/g;function Lk(e,r,t,a,n,i,s,f,l){var o=true;var c=[],h="",u=Wa(t);var d=e["!data"]!=null;var v=d&&e["!data"][t]||[];for(var p=r.s.c;p<=r.e.c;++p){if(!a[p])continue;var m=d?v[p]:e[a[p]+u];if(m==null)h="";else if(m.v!=null){o=false;h=""+(l.rawNumbers&&m.t=="n"?m.v:tn(m,null,l));for(var g=0,b=0;g!==h.length;++g)if((b=h.charCodeAt(g))===n||b===i||b===34||l.forceQuotes){h='"'+h.replace(Pk,'""')+'"';break}if(h=="ID"&&f==0&&c.length==0)h='"ID"'}else if(m.f!=null&&!m.F){o=false;h="="+m.f;if(h.indexOf(",")>=0)h='"'+h.replace(Pk,'""')+'"'}else h="";c.push(h)}if(l.strip)while(c[c.length-1]==="")--c.length;if(l.blankrows===false&&o)return null;return c.join(s)}function Mk(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=0;for(var p=n.s.r;p<=n.e.r;++p){if((u[p]||{}).hidden)continue;o=Lk(e,n,p,c,s,l,i,v,a);if(o==null){continue}if(o||a.blankrows!==false)t.push((v++?f:"")+o)}return t.join("")}function Uk(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=Mk(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function Bk(e,r){var t="",a,n="";if(e==null||e["!ref"]==null)return[];var i=en(e["!ref"]),s="",f=[],l;var o=[];var c=e["!data"]!=null;for(l=i.s.c;l<=i.e.c;++l)f[l]=$a(l);for(var h=i.s.r;h<=i.e.r;++h){s=Wa(h);for(l=i.s.c;l<=i.e.c;++l){t=f[l]+s;a=c?(e["!data"][h]||[])[l]:e[t];n="";if(a===undefined)continue;else if(a.F!=null){t=a.F;if(!a.f)continue;n=a.f;if(t.indexOf(":")==-1)t=t+":"+t}if(a.f!=null)n=a.f;else if(r&&r.values===false)continue;else if(a.t=="z")continue;else if(a.t=="n"&&a.v!=null)n=""+a.v;else if(a.t=="b")n=a.v?"TRUE":"FALSE";else if(a.w!==undefined)n="'"+a.w;else if(a.v===undefined)continue;else if(a.t=="s")n="'"+a.v;else n=""+a.v;o[o.length]=t+"="+n}}return o}function Wk(e,r,t){var a=t||{};var n=e?e["!data"]!=null:a.dense;if(b!=null&&n==null)n=b;var i=+!a.skipHeader;var s=e||{};if(!e&&n)s["!data"]=[];var f=0,l=0;if(s&&a.origin!=null){if(typeof a.origin=="number")f=a.origin;else{var o=typeof a.origin=="string"?Ka(a.origin):a.origin;f=o.r;l=o.c}}var c={s:{c:0,r:0},e:{c:l,r:f+r.length-1+i}};if(s["!ref"]){var h=en(s["!ref"]);c.e.c=Math.max(c.e.c,h.e.c);c.e.r=Math.max(c.e.r,h.e.r);if(f==-1){f=h.e.r+1;c.e.r=f+r.length-1+i}}else{if(f==-1){f=0;c.e.r=r.length-1+i}}var u=a.header||[],d=0;var v=[];r.forEach(function(e,r){if(n&&!s["!data"][f+r+i])s["!data"][f+r+i]=[];if(n)v=s["!data"][f+r+i];ir(e).forEach(function(t){if((d=u.indexOf(t))==-1)u[d=u.length]=t;var o=e[t];var c="z";var h="";var p=n?"":$a(l+d)+Wa(f+r+i);var m=n?v[l+d]:s[p];if(o&&typeof o==="object"&&!(o instanceof Date)){if(n)v[l+d]=o;else s[p]=o}else{if(typeof o=="number")c="n";else if(typeof o=="boolean")c="b";else if(typeof o=="string")c="s";else if(o instanceof Date){c="d";if(!a.UTC)o=Dr(o);if(!a.cellDates){c="n";o=dr(o)}h=m!=null&&m.z&&Le(m.z)?m.z:a.dateNF||q[14]}else if(o===null&&a.nullError){c="e";o=0}if(!m){if(!n)s[p]=m={t:c,v:o};else v[l+d]=m={t:c,v:o}}else{m.t=c;m.v=o;delete m.w;delete m.R;if(h)m.z=h}if(h)m.z=h}})});c.e.c=Math.max(c.e.c,l+u.length-1);var p=Wa(f);if(n&&!s["!data"][f])s["!data"][f]=[];if(i)for(d=0;d<u.length;++d){if(n)s["!data"][f][d+l]={t:"s",v:u[d]};else s[$a(d+l)+p]={t:"s",v:u[d]}}s["!ref"]=Ja(c);return s}function zk(e,r){return Wk(null,e,r)}function Hk(e,r,t){if(typeof r=="string"){if(e["!data"]!=null){var a=Ka(r);if(!e["!data"][a.r])e["!data"][a.r]=[];return e["!data"][a.r][a.c]||(e["!data"][a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Hk(e,Ya(r));return Hk(e,$a(t||0)+Wa(r))}function Vk(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function $k(e,r){var t={SheetNames:[],Sheets:{}};if(e)Xk(t,e,r||"Sheet1");return t}function Xk(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0&&t.length<32){var i=t.match(/\d+$/);n=i&&+i[0]||0;var s=i&&t.slice(0,i.index)||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Fm(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Gk(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Vk(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function jk(e,r){e.z=r;return e}function Kk(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Yk(e,r,t){return Kk(e,"#"+r,t)}function Zk(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Jk(e,r,t,a){var n=typeof r!="string"?r:en(r);var i=typeof r=="string"?r:Ja(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var l=Hk(e,s,f);l.t="n";l.F=i;delete l.v;if(s==n.s.r&&f==n.s.c){l.f=t;if(a)l.D=true}}var o=Za(e["!ref"]);if(o.s.r>n.s.r)o.s.r=n.s.r;if(o.s.c>n.s.c)o.s.c=n.s.c;if(o.e.r<n.e.r)o.e.r=n.e.r;if(o.e.c<n.e.c)o.e.c=n.e.c;e["!ref"]=Ja(o);return e}var qk={encode_col:$a,encode_row:Wa,encode_cell:Ya,encode_range:Ja,decode_col:Va,decode_row:Ba,split_cell:ja,decode_cell:Ka,decode_range:Za,format_cell:tn,sheet_new:nn,sheet_add_aoa:sn,sheet_add_json:Wk,sheet_add_dom:xb,aoa_to_sheet:fn,json_to_sheet:zk,table_to_sheet:Ob,table_to_book:Ib,sheet_to_csv:Mk,sheet_to_txt:Uk,sheet_to_json:Dk,sheet_to_html:Sb,sheet_to_formulae:Bk,sheet_to_row_object_array:Dk,sheet_get_cell:Hk,book_new:$k,book_append_sheet:Xk,book_set_sheet_visibility:Gk,cell_set_number_format:jk,cell_set_hyperlink:Kk,cell_set_internal_link:Yk,cell_add_comment:Zk,sheet_set_array_formula:Jk,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Qk;function eA(e){Qk=e}function rA(e,r){var t=Qk();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=n.s.r;var p=false,m=0;t._read=function(){if(!p){p=true;return t.push("\ufeff")}while(v<=n.e.r){++v;if((u[v-1]||{}).hidden)continue;o=Lk(e,n,v-1,c,s,l,i,m,a);if(o!=null){if(o||a.blankrows!==false)return t.push((m++?f:"")+o)}}return t.push(null)};return t}function tA(e,r){var t=Qk();var a=r||{};var n=a.header!=null?a.header:yb;var i=a.footer!=null?a.footer:Eb;t.push(n);var s=Za(e["!ref"]);t.push(_b(e,s,a));var f=s.s.r;var l=false;t._read=function(){if(f>s.e.r){if(!l){l=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Tb(e,s,f,a));++f;break}};return t}function aA(e,r){var t=Qk({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,l="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var h=c.range!=null?c.range:e["!ref"];if(c.header===1)n=1;else if(c.header==="A")n=2;else if(Array.isArray(c.header))n=3;switch(typeof h){case"string":o=en(h);break;case"number":o=en(e["!ref"]);o.s.r=h;break;default:o=h;}if(n>0)i=0;var u=Wa(o.s.r);var d=[];var v=0;var p=e["!data"]!=null;var m=o.s.r,g=0;var b={};if(p&&!e["!data"][m])e["!data"][m]=[];var w=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((w[g]||{}).hidden)continue;d[g]=$a(g);a=p?e["!data"][m][g]:e[d[g]+u];switch(n){case 1:s[g]=g-o.s.c;break;case 2:s[g]=d[g];break;case 3:s[g]=c.header[g-o.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};l=f=tn(a,null,c);v=b[f]||0;if(!v)b[f]=1;else{do{l=f+"_"+v++}while(b[l]);b[f]=v;b[l]=1}s[g]=l;}}m=o.s.r+i;t._read=function(){while(m<=o.e.r){if((k[m-1]||{}).hidden)continue;var r=Fk(e,o,m,d,n,s,c);++m;if(r.isempty===false||(n===1?c.blankrows!==false:!!c.blankrows)){t.push(r.row);return}}return t.push(null)};return t}function nA(e,r){var t=Qk();var a=r==null?{}:r;var n=+a.stride||10;if(!e.SSF)e.SSF=Ar(q);if(e.SSF){$e();Ve(e.SSF);a.revssf=lr(e.SSF);a.revssf[e.SSF[65535]]=0;a.ssf=e.SSF;a.cellXfs=[];Tv(a.cellXfs,{},{revssf:{General:0}})}e.SheetNames.forEach(function(r){var t=e.Sheets[r];if(!t||!t["!ref"])return;var n=Za(t["!ref"]);var i=t["!data"]!=null;var s=i?t["!data"]:[];var f={r:0,c:0};for(var l=n.s.r;l<=n.e.r;++l){f.r=l;if(i&&!s[l])continue;for(var o=n.s.c;o<=n.e.c;++o){f.c=o;var c=i?s[l][o]:t[$a(o)+Wa(l)];if(!c)continue;if(c.t=="d"&&c.z==null){c=Ar(c);c.z=q[14]}void Tv(a.cellXfs,c,a)}}});var i=xg(e,a);var s=0,f=0,l=e.Sheets[e.SheetNames[f]],o=en(l),c=-1,h=false;var u=[],d=0,v=false,p=[],m={r:0,c:0};t._read=function(){switch(s){case 0:{s=1;t.push(at);t.push("<Workbook"+Ut({xmlns:Gt.ss,"xmlns:o":Gt.o,"xmlns:x":Gt.x,"xmlns:ss":Gt.ss,"xmlns:dt":Gt.dt,"xmlns:html":Gt.html})+">")}break;case 1:{s=2;t.push(_g(e,a));t.push(Sg(e,a))}break;case 2:{s=3;t.push(i);t.push(Ig(e,a))}break;case 3:{h=false;if(f>=e.SheetNames.length){s=-1;t.push("");break}t.push("<Worksheet"+Ut({"ss:Name":bt(e.SheetNames[f])})+">");l=e.Sheets[e.SheetNames[f]];if(!l){t.push("</Worksheet>");return void++f}var r=Rg(l,a,f,e);if(r.length)t.push("<Names>"+r+"</Names>");if(!l["!ref"])return s=5;o=en(l["!ref"]);c=o.s.r;s=4}break;case 4:{if(c<0||c>o.e.r){if(h)t.push("</Table>");return void(s=5)}if(c<=o.s.r){if(l["!cols"])l["!cols"].forEach(function(e,r){oc(e);var a=!!e.width;var n=kv(r,e);var i={"ss:Index":r+1};if(a)i["ss:Width"]=nc(n.width);if(e.hidden)i["ss:Hidden"]="1";if(!h){h=true;t.push("<Table>")}t.push(Bt("Column",null,i))});v=l["!data"]!=null;if(v)p=l["!data"];m.r=m.c=0}for(var g=0;c<=o.e.r&&g<n;++c,++g){var b=[Pg(c,(l["!rows"]||[])[c])];m.r=c;if(!(v&&!p[c]))for(var w=o.s.c;w<=o.e.c;++w){m.c=w;var k=false;for(d=0;d!=u.length;++d){if(u[d].s.c>w)continue;if(u[d].s.r>c)continue;if(u[d].e.c<w)continue;if(u[d].e.r<c)continue;if(u[d].s.c!=w||u[d].s.r!=c)k=true;break}if(k)continue;var A=$a(w)+Wa(c),T=v?p[c][w]:l[A];b.push(Dg(T,A,l,a,f,e,m))}b.push("</Row>");if(!h){h=true;t.push("<Table>")}t.push(b.join(""))}}break;case 5:{t.push(Ng(l,a,f,e));if(l&&l["!autofilter"])t.push('<AutoFilter x:Range="'+nu(qa(l["!autofilter"].ref),{r:0,c:0})+'" xmlns="urn:schemas-microsoft-com:office:excel"></AutoFilter>');t.push("</Worksheet>");f++;c=-1;return void(s=3)};case-1:{s=-2;t.push("</Workbook>")}break;case-2:t.push(null);break;}};return t}var iA={to_json:aA,to_html:tA,to_csv:rA,to_xlml:nA,set_readable:eA};if(typeof Kg!=="undefined")e.parse_xlscfb=Kg;e.parse_zip=nk;e.read=mk;e.readFile=gk;e.readFileSync=gk;e.write=xk;e.writeFile=Ik;e.writeFileSync=Ik;e.writeFileAsync=Nk;e.utils=qk;e.writeXLSX=Sk;e.writeFileXLSX=Rk;e.set_fs=rr;e.set_cptable=g;e.SSF=Xe;if(typeof iA!=="undefined")e.stream=iA;if(typeof Qe!=="undefined")e.CFB=Qe;if(typeof require!=="undefined"){var sA=undefined;if((sA||{}).Readable)eA(sA.Readable);try{er=undefined}catch(au){}}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 </script><script id="app-main">
 'use strict';
+var memoInitialized=false;const portableShell=document.documentElement.outerHTML;
 const $=id=>document.getElementById(id), countryList=[{"name":"阿尔巴尼亚","en":"Albania","code":"AL","currency":"ALL"},{"name":"阿尔及利亚","en":"Algeria","code":"DZ","currency":"DZD"},{"name":"阿富汗","en":"Afghanistan","code":"AF","currency":"AFN"},{"name":"阿根廷","en":"Argentina","code":"AR","currency":"ARS"},{"name":"阿拉伯联合酋长国","en":"United Arab Emirates","code":"AE","currency":"AED"},{"name":"阿鲁巴","en":"Aruba","code":"AW","currency":"AWG"},{"name":"阿曼","en":"Oman","code":"OM","currency":"OMR"},{"name":"阿塞拜疆","en":"Azerbaijan","code":"AZ","currency":"AZN"},{"name":"埃及","en":"Egypt","code":"EG","currency":"EGP"},{"name":"埃塞俄比亚","en":"Ethiopia","code":"ET","currency":"ETB"},{"name":"爱尔兰","en":"Ireland","code":"IE","currency":"EUR"},{"name":"爱沙尼亚","en":"Estonia","code":"EE","currency":"EUR"},{"name":"安道尔","en":"Andorra","code":"AD","currency":"EUR"},{"name":"安哥拉","en":"Angola","code":"AO","currency":"AOA"},{"name":"安圭拉","en":"Anguilla","code":"AI","currency":"XCD"},{"name":"安提瓜和巴布达","en":"Antigua and Barbuda","code":"AG","currency":"XCD"},{"name":"奥地利","en":"Austria","code":"AT","currency":"EUR"},{"name":"奥兰群岛","en":"Åland Islands","code":"AX","currency":"EUR"},{"name":"澳大利亚","en":"Australia","code":"AU","currency":"AUD"},{"name":"巴巴多斯","en":"Barbados","code":"BB","currency":"BBD"},{"name":"巴布亚新几内亚","en":"Papua New Guinea","code":"PG","currency":"PGK"},{"name":"巴哈马","en":"Bahamas","code":"BS","currency":"BSD"},{"name":"巴基斯坦","en":"Pakistan","code":"PK","currency":"PKR"},{"name":"巴拉圭","en":"Paraguay","code":"PY","currency":"PYG"},{"name":"巴勒斯坦领土","en":"Palestine","code":"PS","currency":"EGP"},{"name":"巴林","en":"Bahrain","code":"BH","currency":"BHD"},{"name":"巴拿马","en":"Panama","code":"PA","currency":"PAB"},{"name":"巴西","en":"Brazil","code":"BR","currency":"BRL"},{"name":"白俄罗斯","en":"Belarus","code":"BY","currency":"BYN"},{"name":"百慕大","en":"Bermuda","code":"BM","currency":"BMD"},{"name":"保加利亚","en":"Bulgaria","code":"BG","currency":"EUR"},{"name":"北马里亚纳群岛","en":"Northern Mariana Islands","code":"MP","currency":"USD"},{"name":"北马其顿","en":"North Macedonia","code":"MK","currency":"MKD"},{"name":"贝宁","en":"Benin","code":"BJ","currency":"XOF"},{"name":"比利时","en":"Belgium","code":"BE","currency":"EUR"},{"name":"冰岛","en":"Iceland","code":"IS","currency":"ISK"},{"name":"波多黎各","en":"Puerto Rico","code":"PR","currency":"USD"},{"name":"波兰","en":"Poland","code":"PL","currency":"PLN"},{"name":"波斯尼亚和黑塞哥维那","en":"Bosnia and Herzegovina","code":"BA","currency":"BAM"},{"name":"玻利维亚","en":"Bolivia","code":"BO","currency":"BOB"},{"name":"伯利兹","en":"Belize","code":"BZ","currency":"BZD"},{"name":"博茨瓦纳","en":"Botswana","code":"BW","currency":"BWP"},{"name":"不丹","en":"Bhutan","code":"BT","currency":"BTN"},{"name":"布基纳法索","en":"Burkina Faso","code":"BF","currency":"XOF"},{"name":"布隆迪","en":"Burundi","code":"BI","currency":"BIF"},{"name":"布韦岛","en":"Bouvet Island","code":"BV","currency":""},{"name":"朝鲜","en":"North Korea","code":"KP","currency":"KPW"},{"name":"赤道几内亚","en":"Equatorial Guinea","code":"GQ","currency":"XAF"},{"name":"丹麦","en":"Denmark","code":"DK","currency":"DKK"},{"name":"德国","en":"Germany","code":"DE","currency":"EUR"},{"name":"东帝汶","en":"Timor-Leste","code":"TL","currency":"USD"},{"name":"多哥","en":"Togo","code":"TG","currency":"XOF"},{"name":"多米尼加共和国","en":"Dominican Republic","code":"DO","currency":"DOP"},{"name":"多米尼克","en":"Dominica","code":"DM","currency":"XCD"},{"name":"俄罗斯","en":"Russia","code":"RU","currency":"RUB"},{"name":"厄瓜多尔","en":"Ecuador","code":"EC","currency":"USD"},{"name":"厄立特里亚","en":"Eritrea","code":"ER","currency":"ERN"},{"name":"法国","en":"France","code":"FR","currency":"EUR"},{"name":"法罗群岛","en":"Faroe Islands","code":"FO","currency":"DKK"},{"name":"法属波利尼西亚","en":"French Polynesia","code":"PF","currency":"XPF"},{"name":"法属圭亚那","en":"French Guiana","code":"GF","currency":"EUR"},{"name":"法属南部领地","en":"French Southern and Antarctic Lands","code":"TF","currency":"EUR"},{"name":"法属圣马丁","en":"Saint Martin","code":"MF","currency":"EUR"},{"name":"梵蒂冈","en":"Vatican City","code":"VA","currency":"EUR"},{"name":"菲律宾","en":"Philippines","code":"PH","currency":"PHP"},{"name":"斐济","en":"Fiji","code":"FJ","currency":"FJD"},{"name":"芬兰","en":"Finland","code":"FI","currency":"EUR"},{"name":"佛得角","en":"Cape Verde","code":"CV","currency":"CVE"},{"name":"福克兰群岛","en":"Falkland Islands","code":"FK","currency":"FKP"},{"name":"冈比亚","en":"Gambia","code":"GM","currency":"GMD"},{"name":"刚果（布）","en":"Congo","code":"CG","currency":"XAF"},{"name":"刚果（金）","en":"DR Congo","code":"CD","currency":"CDF"},{"name":"哥伦比亚","en":"Colombia","code":"CO","currency":"COP"},{"name":"哥斯达黎加","en":"Costa Rica","code":"CR","currency":"CRC"},{"name":"格林纳达","en":"Grenada","code":"GD","currency":"XCD"},{"name":"格陵兰","en":"Greenland","code":"GL","currency":"DKK"},{"name":"格鲁吉亚","en":"Georgia","code":"GE","currency":"GEL"},{"name":"根西岛","en":"Guernsey","code":"GG","currency":"GBP"},{"name":"古巴","en":"Cuba","code":"CU","currency":"CUP"},{"name":"瓜德罗普","en":"Guadeloupe","code":"GP","currency":"EUR"},{"name":"关岛","en":"Guam","code":"GU","currency":"USD"},{"name":"圭亚那","en":"Guyana","code":"GY","currency":"GYD"},{"name":"哈萨克斯坦","en":"Kazakhstan","code":"KZ","currency":"KZT"},{"name":"海地","en":"Haiti","code":"HT","currency":"HTG"},{"name":"韩国","en":"South Korea","code":"KR","currency":"KRW"},{"name":"荷兰","en":"Netherlands","code":"NL","currency":"EUR"},{"name":"荷属加勒比区","en":"Caribbean Netherlands","code":"BQ","currency":"USD"},{"name":"荷属圣马丁","en":"Sint Maarten","code":"SX","currency":"XCG"},{"name":"赫德岛和麦克唐纳群岛","en":"Heard Island and McDonald Islands","code":"HM","currency":""},{"name":"黑山","en":"Montenegro","code":"ME","currency":"EUR"},{"name":"洪都拉斯","en":"Honduras","code":"HN","currency":"HNL"},{"name":"基里巴斯","en":"Kiribati","code":"KI","currency":"AUD"},{"name":"吉布提","en":"Djibouti","code":"DJ","currency":"DJF"},{"name":"吉尔吉斯斯坦","en":"Kyrgyzstan","code":"KG","currency":"KGS"},{"name":"几内亚","en":"Guinea","code":"GN","currency":"GNF"},{"name":"几内亚比绍","en":"Guinea-Bissau","code":"GW","currency":"XOF"},{"name":"加拿大","en":"Canada","code":"CA","currency":"CAD"},{"name":"加纳","en":"Ghana","code":"GH","currency":"GHS"},{"name":"加蓬","en":"Gabon","code":"GA","currency":"XAF"},{"name":"柬埔寨","en":"Cambodia","code":"KH","currency":"KHR"},{"name":"捷克","en":"Czechia","code":"CZ","currency":"CZK"},{"name":"津巴布韦","en":"Zimbabwe","code":"ZW","currency":"BWP"},{"name":"喀麦隆","en":"Cameroon","code":"CM","currency":"XAF"},{"name":"卡塔尔","en":"Qatar","code":"QA","currency":"QAR"},{"name":"开曼群岛","en":"Cayman Islands","code":"KY","currency":"KYD"},{"name":"科科斯（基林）群岛","en":"Cocos (Keeling) Islands","code":"CC","currency":"AUD"},{"name":"科摩罗","en":"Comoros","code":"KM","currency":"KMF"},{"name":"科索沃","en":"Kosovo","code":"XK","currency":"EUR"},{"name":"科特迪瓦","en":"Ivory Coast","code":"CI","currency":"XOF"},{"name":"科威特","en":"Kuwait","code":"KW","currency":"KWD"},{"name":"克罗地亚","en":"Croatia","code":"HR","currency":"EUR"},{"name":"肯尼亚","en":"Kenya","code":"KE","currency":"KES"},{"name":"库克群岛","en":"Cook Islands","code":"CK","currency":"CKD"},{"name":"库拉索","en":"Curaçao","code":"CW","currency":"XCG"},{"name":"拉脱维亚","en":"Latvia","code":"LV","currency":"EUR"},{"name":"莱索托","en":"Lesotho","code":"LS","currency":"LSL"},{"name":"老挝","en":"Laos","code":"LA","currency":"LAK"},{"name":"黎巴嫩","en":"Lebanon","code":"LB","currency":"LBP"},{"name":"立陶宛","en":"Lithuania","code":"LT","currency":"EUR"},{"name":"利比里亚","en":"Liberia","code":"LR","currency":"LRD"},{"name":"利比亚","en":"Libya","code":"LY","currency":"LYD"},{"name":"列支敦士登","en":"Liechtenstein","code":"LI","currency":"CHF"},{"name":"留尼汪","en":"Réunion","code":"RE","currency":"EUR"},{"name":"卢森堡","en":"Luxembourg","code":"LU","currency":"EUR"},{"name":"卢旺达","en":"Rwanda","code":"RW","currency":"RWF"},{"name":"罗马尼亚","en":"Romania","code":"RO","currency":"RON"},{"name":"马达加斯加","en":"Madagascar","code":"MG","currency":"MGA"},{"name":"马恩岛","en":"Isle of Man","code":"IM","currency":"GBP"},{"name":"马尔代夫","en":"Maldives","code":"MV","currency":"MVR"},{"name":"马耳他","en":"Malta","code":"MT","currency":"EUR"},{"name":"马拉维","en":"Malawi","code":"MW","currency":"MWK"},{"name":"马来西亚","en":"Malaysia","code":"MY","currency":"MYR"},{"name":"马里","en":"Mali","code":"ML","currency":"XOF"},{"name":"马绍尔群岛","en":"Marshall Islands","code":"MH","currency":"USD"},{"name":"马提尼克","en":"Martinique","code":"MQ","currency":"EUR"},{"name":"马约特","en":"Mayotte","code":"YT","currency":"EUR"},{"name":"毛里求斯","en":"Mauritius","code":"MU","currency":"MUR"},{"name":"毛里塔尼亚","en":"Mauritania","code":"MR","currency":"MRU"},{"name":"美国","en":"United States","code":"US","currency":"USD"},{"name":"美国本土外小岛屿","en":"United States Minor Outlying Islands","code":"UM","currency":"USD"},{"name":"美属萨摩亚","en":"American Samoa","code":"AS","currency":"USD"},{"name":"美属维尔京群岛","en":"United States Virgin Islands","code":"VI","currency":"USD"},{"name":"蒙古","en":"Mongolia","code":"MN","currency":"MNT"},{"name":"蒙特塞拉特","en":"Montserrat","code":"MS","currency":"XCD"},{"name":"孟加拉国","en":"Bangladesh","code":"BD","currency":"BDT"},{"name":"秘鲁","en":"Peru","code":"PE","currency":"PEN"},{"name":"密克罗尼西亚","en":"Micronesia","code":"FM","currency":""},{"name":"缅甸","en":"Myanmar","code":"MM","currency":"MMK"},{"name":"摩尔多瓦","en":"Moldova","code":"MD","currency":"MDL"},{"name":"摩洛哥","en":"Morocco","code":"MA","currency":"MAD"},{"name":"摩纳哥","en":"Monaco","code":"MC","currency":"EUR"},{"name":"莫桑比克","en":"Mozambique","code":"MZ","currency":"MZN"},{"name":"墨西哥","en":"Mexico","code":"MX","currency":"MXN"},{"name":"纳米比亚","en":"Namibia","code":"NA","currency":"NAD"},{"name":"南非","en":"South Africa","code":"ZA","currency":"ZAR"},{"name":"南极洲","en":"Antarctica","code":"AQ","currency":""},{"name":"南乔治亚和南桑威奇群岛","en":"South Georgia","code":"GS","currency":"SHP"},{"name":"南苏丹","en":"South Sudan","code":"SS","currency":"SSP"},{"name":"瑙鲁","en":"Nauru","code":"NR","currency":"AUD"},{"name":"尼加拉瓜","en":"Nicaragua","code":"NI","currency":"NIO"},{"name":"尼泊尔","en":"Nepal","code":"NP","currency":"NPR"},{"name":"尼日尔","en":"Niger","code":"NE","currency":"XOF"},{"name":"尼日利亚","en":"Nigeria","code":"NG","currency":"NGN"},{"name":"纽埃","en":"Niue","code":"NU","currency":"NZD"},{"name":"挪威","en":"Norway","code":"NO","currency":"NOK"},{"name":"诺福克岛","en":"Norfolk Island","code":"NF","currency":"AUD"},{"name":"帕劳","en":"Palau","code":"PW","currency":"USD"},{"name":"皮特凯恩群岛","en":"Pitcairn Islands","code":"PN","currency":"NZD"},{"name":"葡萄牙","en":"Portugal","code":"PT","currency":"EUR"},{"name":"日本","en":"Japan","code":"JP","currency":"JPY"},{"name":"瑞典","en":"Sweden","code":"SE","currency":"SEK"},{"name":"瑞士","en":"Switzerland","code":"CH","currency":"CHF"},{"name":"萨尔瓦多","en":"El Salvador","code":"SV","currency":"USD"},{"name":"萨摩亚","en":"Samoa","code":"WS","currency":"WST"},{"name":"塞尔维亚","en":"Serbia","code":"RS","currency":"RSD"},{"name":"塞拉利昂","en":"Sierra Leone","code":"SL","currency":"SLE"},{"name":"塞内加尔","en":"Senegal","code":"SN","currency":"XOF"},{"name":"塞浦路斯","en":"Cyprus","code":"CY","currency":"EUR"},{"name":"塞舌尔","en":"Seychelles","code":"SC","currency":"SCR"},{"name":"沙特阿拉伯","en":"Saudi Arabia","code":"SA","currency":"SAR"},{"name":"圣巴泰勒米","en":"Saint Barthélemy","code":"BL","currency":"EUR"},{"name":"圣诞岛","en":"Christmas Island","code":"CX","currency":"AUD"},{"name":"圣多美和普林西比","en":"São Tomé and Príncipe","code":"ST","currency":"STN"},{"name":"圣赫勒拿","en":"Saint Helena, Ascension and Tristan da Cunha","code":"SH","currency":"GBP"},{"name":"圣基茨和尼维斯","en":"Saint Kitts and Nevis","code":"KN","currency":"XCD"},{"name":"圣卢西亚","en":"Saint Lucia","code":"LC","currency":"XCD"},{"name":"圣马力诺","en":"San Marino","code":"SM","currency":"EUR"},{"name":"圣皮埃尔和密克隆群岛","en":"Saint Pierre and Miquelon","code":"PM","currency":"EUR"},{"name":"圣文森特和格林纳丁斯","en":"Saint Vincent and the Grenadines","code":"VC","currency":"XCD"},{"name":"斯里兰卡","en":"Sri Lanka","code":"LK","currency":"LKR"},{"name":"斯洛伐克","en":"Slovakia","code":"SK","currency":"EUR"},{"name":"斯洛文尼亚","en":"Slovenia","code":"SI","currency":"EUR"},{"name":"斯瓦尔巴和扬马延","en":"Svalbard and Jan Mayen","code":"SJ","currency":"NOK"},{"name":"斯威士兰","en":"Eswatini","code":"SZ","currency":"SZL"},{"name":"苏丹","en":"Sudan","code":"SD","currency":"SDG"},{"name":"苏里南","en":"Suriname","code":"SR","currency":"SRD"},{"name":"所罗门群岛","en":"Solomon Islands","code":"SB","currency":"SBD"},{"name":"索马里","en":"Somalia","code":"SO","currency":"SOS"},{"name":"塔吉克斯坦","en":"Tajikistan","code":"TJ","currency":"TJS"},{"name":"台湾","en":"Taiwan","code":"TW","currency":"TWD"},{"name":"泰国","en":"Thailand","code":"TH","currency":"THB"},{"name":"坦桑尼亚","en":"Tanzania","code":"TZ","currency":"TZS"},{"name":"汤加","en":"Tonga","code":"TO","currency":"TOP"},{"name":"特克斯和凯科斯群岛","en":"Turks and Caicos Islands","code":"TC","currency":"USD"},{"name":"特立尼达和多巴哥","en":"Trinidad and Tobago","code":"TT","currency":"TTD"},{"name":"突尼斯","en":"Tunisia","code":"TN","currency":"TND"},{"name":"图瓦卢","en":"Tuvalu","code":"TV","currency":"AUD"},{"name":"土耳其","en":"Türkiye","code":"TR","currency":"TRY"},{"name":"土库曼斯坦","en":"Turkmenistan","code":"TM","currency":"TMT"},{"name":"托克劳","en":"Tokelau","code":"TK","currency":"NZD"},{"name":"瓦利斯和富图纳","en":"Wallis and Futuna","code":"WF","currency":"XPF"},{"name":"瓦努阿图","en":"Vanuatu","code":"VU","currency":"VUV"},{"name":"危地马拉","en":"Guatemala","code":"GT","currency":"GTQ"},{"name":"委内瑞拉","en":"Venezuela","code":"VE","currency":"VES"},{"name":"文莱","en":"Brunei","code":"BN","currency":"BND"},{"name":"乌干达","en":"Uganda","code":"UG","currency":"UGX"},{"name":"乌克兰","en":"Ukraine","code":"UA","currency":"UAH"},{"name":"乌拉圭","en":"Uruguay","code":"UY","currency":"UYU"},{"name":"乌兹别克斯坦","en":"Uzbekistan","code":"UZ","currency":"UZS"},{"name":"西班牙","en":"Spain","code":"ES","currency":"EUR"},{"name":"西撒哈拉","en":"Western Sahara","code":"EH","currency":"DZD"},{"name":"希腊","en":"Greece","code":"GR","currency":"EUR"},{"name":"新加坡","en":"Singapore","code":"SG","currency":"SGD"},{"name":"新喀里多尼亚","en":"New Caledonia","code":"NC","currency":"XPF"},{"name":"新西兰","en":"New Zealand","code":"NZ","currency":"NZD"},{"name":"匈牙利","en":"Hungary","code":"HU","currency":"HUF"},{"name":"叙利亚","en":"Syria","code":"SY","currency":"SYP"},{"name":"牙买加","en":"Jamaica","code":"JM","currency":"JMD"},{"name":"亚美尼亚","en":"Armenia","code":"AM","currency":"AMD"},{"name":"也门","en":"Yemen","code":"YE","currency":"YER"},{"name":"伊拉克","en":"Iraq","code":"IQ","currency":"IQD"},{"name":"伊朗","en":"Iran","code":"IR","currency":"IRR"},{"name":"以色列","en":"Israel","code":"IL","currency":"ILS"},{"name":"意大利","en":"Italy","code":"IT","currency":"EUR"},{"name":"印度","en":"India","code":"IN","currency":"INR"},{"name":"印度尼西亚","en":"Indonesia","code":"ID","currency":"IDR"},{"name":"英国","en":"United Kingdom","code":"GB","currency":"GBP"},{"name":"英属维尔京群岛","en":"British Virgin Islands","code":"VG","currency":"USD"},{"name":"英属印度洋领地","en":"British Indian Ocean Territory","code":"IO","currency":"USD"},{"name":"约旦","en":"Jordan","code":"JO","currency":"JOD"},{"name":"越南","en":"Vietnam","code":"VN","currency":"VND"},{"name":"赞比亚","en":"Zambia","code":"ZM","currency":"ZMW"},{"name":"泽西岛","en":"Jersey","code":"JE","currency":"GBP"},{"name":"乍得","en":"Chad","code":"TD","currency":"XAF"},{"name":"直布罗陀","en":"Gibraltar","code":"GI","currency":"GIP"},{"name":"智利","en":"Chile","code":"CL","currency":"CLP"},{"name":"中非共和国","en":"Central African Republic","code":"CF","currency":"XAF"},{"name":"中国","en":"China","code":"CN","currency":"CNY"},{"name":"中国澳门特别行政区","en":"Macau","code":"MO","currency":"MOP"},{"name":"中国香港特别行政区","en":"Hong Kong","code":"HK","currency":"HKD"}], sites=Object.fromEntries(countryList.map(c=>[c.name,c.currency])), KEY='crossborder-profit-blank-v1';
 const groups=[['产品信息',[['site','站点','site'],['category','类目','text'],['family','产品系列（如床垫）','text'],['sku','SKU编码','text'],['name','中文名','text'],['strategy','策略','text']]],['定价与成本',[['original','原价（外币）','number'],['discounted','调整后售价（外币，可空，可涨价）','optional'],['coupon','优惠券（外币，可空；每单实际抵扣）','optional'],['competitor','竞对价格（外币，可空）','optional'],['supply','实际供货价（RMB）','number'],['first','头程成本（RMB）','number']]],['配送费用 · 填站点外币金额',[['operation','出库操作费','number'],['fuel','燃油费','number'],['logistics','物流费用','number']]]];
 let data=JSON.parse($('seed').textContent),editing=null;try{const saved=localStorage.getItem(KEY);if(saved)data=JSON.parse(saved)}catch(e){$('storage').textContent='浏览器存储不可用，请使用“备份数据”或“保存含数据网页”保留修改。'}
@@ -70,7 +143,7 @@ function ensureShops(d){renameLegacyShops(d);d.shops=d.shops||{};d.shopFeeProfil
 function syncShop(){const c=$('site').value,shops=data.shops[c]||[];const chosen=data.activeShops[c]||shops[0]||'';$('shopSelect').innerHTML=shops.length?shops.map(x=>'<option>'+esc(x)+'</option>').join(''):'<option value="">暂无店铺，请新建或导入</option>';$('shopSelect').value=shops.includes(chosen)?chosen:shops[0]||'';data.activeShops[c]=$('shopSelect').value;$('shopInfo').textContent='导入JSON文件名即店铺名；相同SKU可存在于不同店铺。';}
 function getFees(p){const profiles=data.shopFeeProfiles?.[shopKey(p.site||$('site').value,p.shop||$('shopSelect').value)]||{};return {other:0,department:8,affiliateExtra:0,...(Object.hasOwn(profiles,p.category)?profiles[p.category]:{platform:null,affiliate:null,epr:null,marketing:null})};}
 function countryRecords(){return data.records.filter(p=>p.site===$('site').value&&p.shop===$('shopSelect').value);}
-function selectCountry(country){$('site').value=country;data.activeCountry=country;$('category').value='';$('family').value='';$('search').value='';try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}render();updateRates();}
+function selectCountry(country){$('site').value=country;data.activeCountry=country;$('category').value='';$('family').value='';$('search').value='';if(deskBooted&&data.personalSettings)Object.assign(data.personalSettings,{category:'',family:'',search:''});try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}render();updateRates();}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n==null?'—':Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});const pct=n=>n==null?'—':(n*100).toFixed(2)+'%';
 function calc(p,rates=data.rates){const fees=getFees(p);const inputsReady=['original','supply','first','operation','fuel','logistics'].every(k=>typeof p[k]==='number'&&Number.isFinite(p[k]));const adjusted=p.discounted==null?p.original:p.discounted,coupon=p.coupon??0,price=adjusted-coupon,baseOff=p.original>0?1-adjusted/p.original:null,rate=effectiveRate(p)||null,off=p.original>0?1-price/p.original:null,cost=p.supply+p.first,feeReady=[...feeKeys,'department','affiliateExtra'].every(k=>typeof fees[k]==='number'&&Number.isFinite(fees[k])),platformRate=feeReady?feeKeys.reduce((sum,k)=>sum+fees[k],0)/100:null;if(!rate||!feeReady||!inputsReady||!Number.isFinite(coupon)||coupon<0||coupon>adjusted)return{price,adjusted,coupon,baseOff,rate,off,cost,platformRate,platform:null,rmb:null,fee:null,freight:null,extra:null,profit:null,margin:null,roi:null,net:null,netMargin:null};const rmb=price*rate,platform=rmb*platformRate,fee=rmb*fees.department/100,freight=(p.operation+p.fuel+p.logistics)*rate,extra=fees.affiliateExtra*rate,profit=rmb-fee-platform-freight-cost-extra,margin=rmb>0?profit/rmb:null,net=profit;return{price,adjusted,coupon,baseOff,rate,off,cost,platformRate,platform,rmb,fee,freight,extra,profit,margin,roi:margin>0?1/margin:null,net,netMargin:rmb>0?net/rmb:null};}
@@ -78,11 +151,12 @@ function toast(t){$('toast').textContent=t;$('toast').style.display='block';setT
 function options(id,list,label){const old=$(id).value;$(id).innerHTML='<option value="">'+label+'</option>'+list.map(v=>`<option>${esc(v)}</option>`).join('');$(id).value=list.includes(old)?old:'';}
 function filtered(){const q=$('search').value.trim().toLowerCase();return countryRecords().filter(p=>(!$('category').value||p.category===$('category').value)&&(!$('site').value||p.site===$('site').value)&&(!$('family').value||p.family===$('family').value)&&(!q||[p.sku,p.name,p.strategy,p.family].join(' ').toLowerCase().includes(q)))}
 function columns(){let c=[['产品 / SKU',p=>`<strong>${esc(p.name)}</strong><small>${esc(p.sku)}</small>`],['站点',p=>esc(p.site)+' · '+sites[p.site]],['类目',p=>esc(p.category)],['产品系列',p=>esc(p.family)],['策略',p=>esc(p.strategy)]];if($('original').checked||typeof inlineDraft!=='undefined'&&inlineDraft)c.push(['原价（外币）',p=>money(p.original)]);c.push(['调整后价格（外币）',(p,a)=>`<strong>${money(a.adjusted)}</strong><small>${Math.abs(a.baseOff||0)<1e-9?'不变（不打折）':a.baseOff<0?'涨价后':'折后价'}</small>`],['优惠券（外币）',(p,a)=>money(a.coupon)],['价格变动',(p,a)=>priceBadge(a)],['券后售价RMB',(p,a)=>money(a.rmb)],['纯利润RMB',(p,a)=>`<strong class="${a.profit<0?'bad':'good'}">${money(a.profit)}</strong>`],['纯利润率',(p,a)=>pct(a.margin)],['保本ROI',(p,a)=>a.margin===null?'—':a.roi===null?'不适用':money(a.roi)],['平台费率',(p,a)=>`<button data-fees="${esc(p.category)}">${a.platformRate===null?'待设置':pct(a.platformRate)}</button>`]);if($('details').checked||typeof inlineDraft!=='undefined'&&inlineDraft)c.push(['供货价',p=>money(p.supply)],['头程',p=>money(p.first)],['合计成本',(p,a)=>money(a.cost)],['竞对价（外币）',p=>money(p.competitor)],['汇率',(p,a)=>a.rate??'待填写'],['产品部手续费',(p,a)=>money(a.fee)],['类目平台费率',(p,a)=>`<button data-fees="${esc(p.category)}">${a.platformRate===null?'设置费率':pct(a.platformRate)}</button>`],['其他费率',p=>pct(getFees(p).other/100)],['其他费用RMB',(p,a)=>a.rmb===null?'—':money(a.rmb*getFees(p).other/100)],['每单额外付费（外币）',p=>money(getFees(p).affiliateExtra)],['每单额外付费RMB',(p,a)=>money(a.extra)],['商品部费率',p=>pct(getFees(p).department/100)],['平台费用合计',(p,a)=>money(a.platform)],['出库费（外币）',p=>money(p.operation)],['燃油费（外币）',p=>money(p.fuel)],['物流费（外币）',p=>money(p.logistics)],['运费总和RMB',(p,a)=>money(a.freight)]);return c;}
-function render(){if(!$('site').value)$('site').value=data.activeCountry||'法国';syncShop();showRates();$('countryPickerBtn').textContent=$('site').value+' · '+(sites[$('site').value]||'未指定币种')+' ▾';$('feeCategoryButtons').innerHTML=[...new Set(countryRecords().filter(p=>(!$('category').value||p.category===$('category').value)).map(p=>p.category))].sort().map(cat=>`<button class="primary" data-fees="${esc(cat)}">${esc(cat)} · 设置平台费率</button>`).join('');options('category',[...new Set(countryRecords().map(p=>p.category))].sort(),'全部类目');options('family',[...new Set(countryRecords().filter(p=>!$('category').value||p.category===$('category').value).map(p=>p.family))].sort(),'全部产品系列');const currentCountry=$('site').value;$('site').innerHTML=Object.keys(sites).map(c=>'<option>'+esc(c)+'</option>').join('');$('site').value=currentCountry||data.activeCountry||'法国';const selectedCountry=$('site').value;$('countryRate').textContent=selectedCountry?selectedCountry+' · '+sites[selectedCountry]+' ｜ 1 '+sites[selectedCountry]+' = ¥'+money(effectiveRate({site:selectedCountry,shop:$('shopSelect').value}))+' ｜ 已自动使用该国家币种':'全部国家 · 每件商品按所属国家币种自动换算人民币';const rows=filtered(),c=columns(),computed=rows.map(p=>calc(p)),valid=computed.filter(a=>a.margin!==null);$('count').textContent=rows.length;$('ready').textContent=computed.filter(a=>a.rmb!==null).length;$('margin').textContent=valid.length?pct(valid.reduce((s,a)=>s+a.margin,0)/valid.length):'—';$('loss').textContent=computed.filter(a=>a.net!==null&&a.net<0).length;$('thead').innerHTML='<tr>'+c.map(x=>'<th>'+x[0]+'</th>').join('')+'<th>操作</th></tr>';$('tbody').innerHTML=rows.map(p=>{if(typeof inlineDraft!=='undefined'&&inlineDraft?.id===p.id)return inlineRow(c);const a=calc(p);return '<tr>'+c.map(x=>'<td>'+x[1](p,a)+'</td>').join('')+`<td><button data-edit="${esc(p.id)}">修改</button> <button data-delete="${esc(p.id)}">删除</button>${a.rate?'':'<br><small class="bad">请设置汇率</small>'}${a.platformRate===null?'<br><small class="bad">请核对平台费率</small>':''}</td></tr>`}).join('');$('empty').classList.toggle('hide',rows.length>0);$('empty').querySelector('h2').textContent=data.records.length?'没有符合筛选的产品':'开始你的第一笔利润测算';}
+function render(){if(!$('site').value)$('site').value=data.activeCountry||'法国';syncShop();showRates();$('countryPickerBtn').textContent=$('site').value+' · '+(sites[$('site').value]||'未指定币种')+' ▾';$('feeCategoryButtons').innerHTML=[...new Set(countryRecords().filter(p=>(!$('category').value||p.category===$('category').value)).map(p=>p.category))].sort().map(cat=>`<button class="fee-pill" data-fees="${esc(cat)}">${esc(cat)}</button>`).join('');options('category',[...new Set(countryRecords().map(p=>p.category))].sort(),'全部类目');options('family',[...new Set(countryRecords().filter(p=>!$('category').value||p.category===$('category').value).map(p=>p.family))].sort(),'全部产品系列');const currentCountry=$('site').value;$('site').innerHTML=Object.keys(sites).map(c=>'<option>'+esc(c)+'</option>').join('');$('site').value=currentCountry||data.activeCountry||'法国';const selectedCountry=$('site').value;$('countryRate').textContent=selectedCountry?selectedCountry+' · '+sites[selectedCountry]+' ｜ 1 '+sites[selectedCountry]+' = ¥'+money(effectiveRate({site:selectedCountry,shop:$('shopSelect').value}))+' ｜ 已自动使用该国家币种':'全部国家 · 每件商品按所属国家币种自动换算人民币';if(deskBooted)deskRender()}
+var deskBooted=false;
 function readForm(){const p={id:editing||crypto.randomUUID(),shop:$('shopSelect').value};for(const[,fields]of groups)for(const[k,,type]of fields){let v=$('f_'+k).value.trim();p[k]=type==='number'?Number(v):type==='optional'?(v===''?null:Number(v)):v;}return p;}
 function openEdit(id){if(!$('shopSelect').value){toast('请先新建店铺或导入店铺JSON');return}editing=id||null;const p=data.records.find(x=>x.id===id)||{site:$('site').value||'法国',category:$('category').value||'',family:$('family').value||''};$('editTitle').textContent=id?'修改产品':'新增产品';$('formError').textContent='';$('fields').innerHTML=groups.map(([title,fields])=>'<h3>'+title+'</h3><div class="grid">'+fields.map(([k,label,type])=>`<label class="field">${label}${type==='site'?`<select id="f_${k}">${Object.keys(sites).map(v=>`<option ${v===p.site?'selected':''}>${v}</option>`).join('')}</select>`:`<input id="f_${k}" type="${['number','optional'].includes(type)?'number':'text'}" ${['number','optional'].includes(type)?'min="0" step="any"':''} ${type==='optional'||k==='strategy'?'':'required'} value="${esc(p[k]===null?'':(p[k]??(type==='number'&&k!=='original'?0:'')))}">`}</label>`).join('')+'</div>').join('')+(p.legacyFees?'<p class="notice">旧版金额已按旧售价及旧汇率换算成百分比，请核对。无法换算的项目需重新填写；旧金额保存在备份数据 legacyFees 中。不同站点旧汇率不一致时，共用币种汇率留空待确认。</p>':'')+'<p class="notice">平台费用按类目共用，修改会同步所有同类目SKU。</p><button type="button" id="editSharedFees">设置该类目平台费率（弹窗）</button><div class="preview" id="live"></div>';$('editSharedFees').onclick=()=>openFees($('f_category').value);$('f_site').disabled=true;$('editor').showModal();preview();}
 function preview(){const p=readForm(),a=calc(p);$('live').textContent=`调整后价 ${money(a.adjusted)} ${sites[p.site]}　｜　优惠券抵扣 ${money(a.coupon)}　｜　券后实收 ${money(a.price)} ${sites[p.site]}　｜　${a.off<0?'涨价 '+pct(-a.off):Math.abs(a.off||0)<1e-9?'不变（不打折）':'降价 '+pct(a.off)}　｜　纯利润RMB ${money(a.profit)}　｜　纯利润率 ${pct(a.margin)}　｜　保本ROI ${a.margin===null?'—':a.roi===null?'不适用':money(a.roi)}${a.rate?'':'　（请先填写站点汇率）'}`;}
-$('fields').addEventListener('input',preview);$('form').onsubmit=e=>{e.preventDefault();const p=readForm();if(!p.sku||!p.name||!p.category){$('formError').textContent='请填写SKU、中文名和类目';return}if(!Number.isFinite(p.coupon??0)||(p.coupon??0)<0||(p.coupon??0)>(p.discounted??p.original)){$('formError').textContent='优惠券必须为非负金额，且不能超过调整后价格';return}if(p.original<=0){$('formError').textContent='原价须大于0';return}if(data.records.some(x=>x.id!==p.id&&x.site===p.site&&x.shop===p.shop&&x.sku===p.sku)){$('formError').textContent='该站点已存在相同SKU，请修改现有产品';return}p.manualEdited=true;const i=data.records.findIndex(x=>x.id===p.id);i<0?data.records.push(p):data.records.splice(i,1,p);$('editor').close();save()};
+$('fields').addEventListener('input',preview);$('form').onsubmit=e=>{e.preventDefault();const p=readForm();if(!safeName(p.category)||!p.sku||!p.name||!p.category){$('formError').textContent='请填写SKU、中文名和类目';return}if(!Number.isFinite(p.coupon??0)||(p.coupon??0)<0||(p.coupon??0)>(p.discounted??p.original)){$('formError').textContent='优惠券必须为非负金额，且不能超过调整后价格';return}if(p.original<=0){$('formError').textContent='原价须大于0';return}if(data.records.some(x=>x.id!==p.id&&x.site===p.site&&x.shop===p.shop&&x.sku===p.sku)){$('formError').textContent='该站点已存在相同SKU，请修改现有产品';return}p.manualEdited=true;const i=data.records.findIndex(x=>x.id===p.id);i<0?data.records.push(p):data.records.splice(i,1,p);$('editor').close();save()};
 $('tbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fees)openFees(b.dataset.fees);if(b.dataset.edit)openEdit(b.dataset.edit);if(b.dataset.delete&&confirm('确认删除这条产品？建议先备份数据。')){data.records=data.records.filter(p=>p.id!==b.dataset.delete);save()}};
 $('addBtn').onclick=$('emptyAdd').onclick=()=>openEdit();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());for(const id of ['search','category','family','site','original','details'])$(id).addEventListener(id==='search'?'input':'change',render);
 $('ratesBtn').onclick=()=>{const currency=sites[$('site').value];$('rateGrid').innerHTML='<label class="field">'+esc($('site').value)+' · '+esc(currency||'未指定币种')+' → RMB<input type="number" id="activeRate" min="0.000001" step="any" value="'+(data.rates[currency]||'')+'" required></label>';$('autoRates').checked=data.autoRates!==false;$('rates').showModal()};$('rateForm').onsubmit=e=>{e.preventDefault();const currency=sites[$('site').value];if(!currency){alert('该地区未指定通用币种，暂不能计算汇率');return}data.rates[currency]=currency==='CNY'?1:Number($('activeRate').value);data.autoRates=$('autoRates').checked;data.rateMetaByCurrency=data.rateMetaByCurrency||{};data.rateMetaByCurrency[currency]={source:'手动设置',date:null,fetchedAt:new Date().toISOString()};$('rates').close();save();showRates();if(data.autoRates)updateRates()};
@@ -91,7 +165,7 @@ function download(content,type,name){const url=URL.createObjectURL(new Blob([con
 $('backupBtn').onclick=()=>download(JSON.stringify(data,null,2),'application/json','跨境利润数据备份.json');$('restoreBtn').onclick=()=>$('restore').click();
 function validate(d){if(d?.version!==2||!Array.isArray(d.records)||!d.rates||typeof d.rates!=='object')throw Error('文件格式不正确');for(const [s,v]of Object.entries(d.rates))if(!/^[A-Z]{3}$/.test(s)||typeof v!=='number'||!Number.isFinite(v)||v<=0)throw Error('汇率数据不正确');for(const fees of [...Object.values(d.feeProfiles||{}),...Object.values(d.countryFeeProfiles||{}).flatMap(profiles=>Object.values(profiles)),...Object.values(d.shopFeeProfiles||{}).flatMap(profiles=>Object.values(profiles))]){if(!fees||typeof fees!=='object')throw Error('类目费率格式不正确');if(fees.affiliateExtra!==undefined&&(typeof fees.affiliateExtra!=='number'||!Number.isFinite(fees.affiliateExtra)||fees.affiliateExtra<0))throw Error('每单额外付费必须为非负金额');for(const k of [...feeKeys,'department']){const v=fees[k]??(k==='other'?0:k==='department'?8:fees[k]);if(v!==null&&(typeof v!=='number'||!Number.isFinite(v)||v<0||v>100))throw Error('类目费率必须在0至100之间');}}const ids=new Set(),keys=new Set();for(const p of d.records){if(typeof p.id!=='string'||!p.id||ids.has(p.id)||!(p.site in sites))throw Error('产品标识或站点不正确');ids.add(p.id);for(const[,fields]of groups)for(const[k,,t]of fields){const v=p[k];if(k==='coupon'&&v==null)continue;if(t==='number'||t==='optional'){if(v===null&&t!=='text'&&k!=='original')continue;if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Error('金额数据不正确')}else if(typeof v!=='string')throw Error('文字数据不正确')}if(!p.sku.trim()||!p.name.trim()||!p.category.trim()||p.original<=0)throw Error('产品定价或必填字段不正确');if((p.coupon??0)>(p.discounted??p.original))throw Error('优惠券不能超过调整后价格');const key=JSON.stringify([p.site,p.shop||'默认店铺',p.sku]);if(keys.has(key))throw Error('存在重复SKU');keys.add(key)}return d}
 $('restore').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const d=migrate(JSON.parse(await file.text()));repairFranceImport(d);normalizeData(d);ensureCountryFees(d);ensureShops(d);validate(d);if(!confirm(`恢复 ${d.records.length} 条产品，将替换当前数据。是否继续？`))return;data=d;normalizeData(data);ensureCountryFees(data);ensureShops(data);save();showRates();if(data.autoRates!==false)updateRates()}catch(err){alert('恢复失败：'+err.message)}finally{e.target.value=''}};
-$('portableBtn').onclick=()=>{const clone=document.documentElement.cloneNode(true);clone.querySelector('#seed').textContent=JSON.stringify(snapshot()).replace(/</g,'\\u003c');clone.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));download('<!doctype html>'+clone.outerHTML,'text/html;charset=utf-8','跨境利润工作台.html');toast('已下载含数据网页；浏览器现有数据优先，可用JSON备份恢复')};
+$('portableBtn').onclick=()=>exportWithMemo(true);
 $('csvBtn').onclick=()=>{const hs=['站点','店铺','类目','产品系列','SKU','中文名','策略','原价外币','调整后价格外币','优惠券外币','券后实收外币','降价比例','售价RMB','汇率','供货价','头程','合计成本','竞对价外币','产品部手续费','平台佣金百分数','联盟佣金百分数','EPR代付服务费百分数','智能营销费百分数','其他费率百分数','每单额外付费外币','每单额外付费RMB','商品部费率百分数','平台费用合计RMB','出库费外币','燃油费外币','物流费外币','运费总和RMB','纯利润RMB','纯利润率','保本ROI（1/纯利润率）'];const rows=filtered().map(p=>{const a=calc(p);return[p.site,p.shop,p.category,p.family,p.sku,p.name,p.strategy,p.original,p.discounted,a.coupon,a.price,a.off,a.rmb,a.rate,p.supply,p.first,a.cost,p.competitor,a.fee,getFees(p).platform,getFees(p).affiliate,getFees(p).epr,getFees(p).marketing,getFees(p).other,getFees(p).affiliateExtra,a.extra,getFees(p).department,a.platform,p.operation,p.fuel,p.logistics,a.freight,a.profit,a.margin,a.roi]});const cell=v=>'"'+String(typeof v==='string'&&/^[=+@\-\t\r]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"';download('\ufeff'+[hs,...rows].map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8','跨境利润测算.csv')};
 function basePriceBadge(a){if(a.off===null)return '—';if(Math.abs(a.off)<1e-9)return '<span class="tag neutral">不变（不打折）</span>';if(a.off<0)return '<span class="tag up">涨价 '+pct(-a.off)+'</span>';return '<span class="tag">'+((1-a.off)*10).toFixed(2)+'折</span><br><small>降价 '+pct(a.off)+'</small>';}
 function openFees(category){const cats=[...new Set(countryRecords().map(p=>p.category))].sort();if(!cats.length){toast('请先新增商品并填写类目');return}$('feeCategory').innerHTML=cats.map(c=>'<option>'+esc(c)+'</option>').join('');$('feeCategory').value=cats.includes(category)?category:cats[0];loadFeeFields();$('feesDialog').showModal();}
@@ -108,7 +182,7 @@ render();
 function decodeRates(rows){if(!Array.isArray(rows))throw Error('汇率返回格式异常');const find=q=>rows.find(x=>x.base==='EUR'&&x.quote===q),c=find('CNY'),g=find('GBP'),p=find('PLN');if(![c,g,p].every(x=>x&&Number.isFinite(x.rate)&&x.rate>0&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)))throw Error('汇率数据不完整');if(new Set([c.date,g.date,p.date]).size!==1)throw Error('汇率日期不一致');return{rates:{EUR:c.rate,GBP:c.rate/g.rate,PLN:c.rate/p.rate},date:c.date};}
 function showRates(message=''){const country=$('site').value,currency=sites[country],m=data.rateMetaByCurrency?.[currency]||(data.rates[currency]?data.rateMeta:{})||{},rates=country?[[currency,data.rates[currency]]]:Object.entries(data.rates);$('rateStatus').textContent=(country?country+' · '+currency+' ｜ ':'全部国家 ｜ ')+(message?message+' ｜ ':'')+rates.map(([k,v])=>k+' = '+(v?'¥'+Number(v).toFixed(4):'待更新')).join('　')+' ｜ '+(m.source||'历史保存值')+(m.date?' ｜ 最新公布日期 '+m.date:' ｜ 非最新报价')+(m.fetchedAt?' ｜ 获取时间 '+new Date(m.fetchedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})+'（北京时间）':'');}
 let rateRequest=0;
-async function updateRates(){const request=++rateRequest,currency=sites[$('site').value];if(!currency){showRates('该地区未指定通用币种');return}$('refreshRates').disabled=true;showRates('正在获取最新参考汇率');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);try{let row;if(currency==='CNY')row={base:'CNY',quote:'CNY',rate:1,date:new Date().toISOString().slice(0,10)};else{const response=await fetch('https://api.frankfurter.dev/v2/rate/'+encodeURIComponent(currency)+'/CNY',{signal:controller.signal,cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('该币种暂无可用报价');row=await response.json();}if(row.base!==currency||row.quote!=='CNY'||!Number.isFinite(row.rate)||row.rate<=0||!/^\d{4}-\d{2}-\d{2}$/.test(row.date))throw Error('汇率格式异常');data.rates[currency]=row.rate;data.rateMetaByCurrency=data.rateMetaByCurrency||{};data.rateMetaByCurrency[currency]={source:currency==='CNY'?'人民币本币':'Frankfurter 官方来源综合参考价',date:row.date,fetchedAt:new Date().toISOString()};try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}if(request===rateRequest){render();showRates('更新成功')}}catch(e){if(request===rateRequest)showRates('更新失败/币种暂不支持，保留已有值；可手动设置')}finally{clearTimeout(timeout);if(request===rateRequest)$('refreshRates').disabled=false}}
+async function updateRates(){const request=++rateRequest,currency=sites[$('site').value];if(!currency){showRates('该地区未指定通用币种');return}$('refreshRates').disabled=true;showRates('正在获取最新参考汇率');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);try{let row;if(currency==='CNY')row={base:'CNY',quote:'CNY',rate:1,date:new Date().toISOString().slice(0,10)};else{const response=await fetch('https://api.frankfurter.dev/v2/rate/'+encodeURIComponent(currency)+'/CNY',{signal:controller.signal,cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('该币种暂无可用报价');row=await response.json();}if(row.base!==currency||row.quote!=='CNY'||!Number.isFinite(row.rate)||row.rate<=0||!/^\d{4}-\d{2}-\d{2}$/.test(row.date))throw Error('汇率格式异常');if(request!==rateRequest)return;data.rates[currency]=row.rate;data.rateMetaByCurrency=data.rateMetaByCurrency||{};data.rateMetaByCurrency[currency]={source:currency==='CNY'?'人民币本币':'Frankfurter 官方来源综合参考价',date:row.date,fetchedAt:new Date().toISOString()};try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}if(request===rateRequest){if(!inlineDraft)render();showRates('更新成功')}}catch(e){if(request===rateRequest)showRates('更新失败/币种暂不支持，保留已有值；可手动设置')}finally{clearTimeout(timeout);if(request===rateRequest)$('refreshRates').disabled=false}}
 $('refreshRates').onclick=updateRates;
 $('countryDataBtn').onclick=()=>{$('jsonCountrySearch').value='';$('jsonCountry').innerHTML=Object.keys(sites).map(c=>'<option>'+c+'</option>').join('');$('jsonCountry').value=$('site').value||'法国';countryDataInfo();$('countryDataDialog').showModal()};
 function countryDataInfo(){const c=$('jsonCountry').value;$('countryDataInfo').textContent=c+'：'+(data.shops[c]||[]).length+' 个店铺。导入文件名会作为店铺名。';$('exportCountry').disabled=c!==$('site').value||!$('shopSelect').value;}
@@ -116,14 +190,14 @@ $('jsonCountry').onchange=countryDataInfo;$('jsonCountrySearch').oninput=()=>{co
 $('exportCountry').onclick=()=>{const c=$('site').value,shop=$('shopSelect').value,records=countryRecords(),fees=data.shopFeeProfiles[shopKey(c,shop)]||{};download(JSON.stringify({version:2,country:c,shop,records,feeProfiles:fees,countryFeeProfiles:{[c]:fees},shopFeeProfiles:{[shopKey(c,shop)]:fees},rates:data.rates,rateMetaByCurrency:data.rateMetaByCurrency,autoRates:data.autoRates,franceRepairVersion:1,importedBatches:['europe-cost-20261126']},null,2),'application/json',shop+'.json')};
 $('importCountry').onclick=()=>$('countryJsonFile').click();
 $('countryJsonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const c=$('jsonCountry').value,shop=file.name.replace(/\.json$/i,'').trim();if(!shop||!(c in sites))throw Error('请选择国家并使用有效文件名');const d=migrate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));if(d.country&&d.country!==c)throw Error('文件国家与所选国家不一致');if(d.records.some(p=>p.site!==c))throw Error('文件含有其他国家商品');const originalShop=d.shop;const fees=d.shopFeeProfiles?.[shopKey(c,originalShop)]||d.countryFeeProfiles?.[c]||d.feeProfiles||{};d.records=d.records.map(p=>({...p,shop,id:JSON.stringify([c,shop,p.sku])}));normalizeData(d);validate(d);const existing=data.records.filter(p=>p.site===c&&p.shop===shop).length;if(!confirm('导入'+c+' / '+shop+'：'+d.records.length+'个SKU'+(existing?'，替换此店铺原有'+existing+'个SKU':'，新建店铺')+'。其他店铺不变。'))return;try{localStorage.setItem(KEY+'-before-shop-import',JSON.stringify(data))}catch(e){}data.records=data.records.filter(p=>!(p.site===c&&p.shop===shop)).concat(d.records);data.shops[c]=data.shops[c]||[];if(!data.shops[c].includes(shop))data.shops[c].push(shop);data.shopFeeProfiles[shopKey(c,shop)]=JSON.parse(JSON.stringify(fees));data.activeShops[c]=shop;data.activeCountry=c;data.franceRepairVersion=1;$('site').value=c;$('category').value='';$('family').value='';$('search').value='';save();countryDataInfo();$('countryDataDialog').close();updateRates();}catch(err){alert('店铺JSON导入失败：'+err.message)}finally{e.target.value=''}};
-$('shopSelect').onchange=()=>{data.activeShops[$('site').value]=$('shopSelect').value;$('category').value='';$('family').value='';$('search').value='';save()};
+$('shopSelect').onchange=()=>{data.activeShops[$('site').value]=$('shopSelect').value;if(data.personalSettings)Object.assign(data.personalSettings,{category:'',family:'',search:''});$('category').value='';$('family').value='';$('search').value='';save()};
 $('newShop').onclick=()=>{const name=prompt('输入店铺名称（以后导入JSON时使用同名文件）');if(!name?.trim())return;const c=$('site').value,shop=name.trim();data.shops[c]=data.shops[c]||[];if(!data.shops[c].includes(shop))data.shops[c].push(shop);data.shopFeeProfiles[shopKey(c,shop)]=data.shopFeeProfiles[shopKey(c,shop)]||{};data.activeShops[c]=shop;$('category').value='';$('family').value='';$('search').value='';save()};
 $('site').addEventListener('change',()=>selectCountry($('site').value));$('countryPickerBtn').onclick=()=>{$('countryPicker').hidden=!$('countryPicker').hidden;$('countryPickerBtn').setAttribute('aria-expanded',String(!$('countryPicker').hidden));$('countrySearch').value='';searchCountries();};
 function searchCountries(){const q=$('countrySearch').value.trim().toLowerCase(),list=countryList.filter(c=>[c.name,c.en,c.code].some(v=>v.toLowerCase().includes(q)));$('countryResults').innerHTML=list.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+' · '+esc(c.en)+' · '+c.code+'</option>').join('');$('countryCount').textContent='找到 '+list.length+' 个国家/地区（总计 '+countryList.length+'）';}
 $('countrySearch').oninput=searchCountries;$('countryResults').onchange=()=>{selectCountry($('countryResults').value);$('countryPicker').hidden=true;$('countryPickerBtn').setAttribute('aria-expanded','false')};
 
 
-const APP_VERSION='V0.0.14',THEME_KEY='profit-theme-blank-v1';const themes={slate:{accent:'#2563eb',page:'#f1f5f9',panel:'#ffffff',ink:'#172b43',heading:'#172b43'},violet:{accent:'#7c3aed',page:'#f5f3ff',panel:'#ffffff',ink:'#302348',heading:'#35204f'},forest:{accent:'#087e80',page:'#edf5f3',panel:'#ffffff',ink:'#183d36',heading:'#153b36'}};const themeLabels={accent:'主色 / 按钮',page:'页面背景',panel:'面板背景',ink:'文字颜色',heading:'页头背景'};
+const APP_VERSION='V0.0.15',THEME_KEY='profit-theme-blank-v1';const themes={slate:{accent:'#2563eb',page:'#f1f5f9',panel:'#ffffff',ink:'#172b43',heading:'#172b43'},violet:{accent:'#7c3aed',page:'#f5f3ff',panel:'#ffffff',ink:'#302348',heading:'#35204f'},forest:{accent:'#087e80',page:'#edf5f3',panel:'#ffffff',ink:'#183d36',heading:'#153b36'}};const themeLabels={accent:'主色 / 按钮',page:'页面背景',panel:'面板背景',ink:'文字颜色',heading:'页头背景'};
 function contrastColor(hex){const rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#101820':'#ffffff'}
 function applyTheme(theme){for(const k of Object.keys(themeLabels))document.documentElement.style.setProperty('--'+k,theme[k]);document.documentElement.style.setProperty('--onaccent',contrastColor(theme.accent));document.documentElement.style.setProperty('--onheading',contrastColor(theme.heading))}
 let activeTheme={...themes.slate};try{const stored=JSON.parse(localStorage.getItem(THEME_KEY)||'null');if(stored&&Object.keys(themeLabels).every(k=>/^#[0-9a-f]{6}$/i.test(stored[k])))activeTheme=stored}catch(e){}applyTheme(activeTheme);
@@ -132,7 +206,7 @@ $('themeBtn').onclick=()=>{themeInputs(activeTheme);$('themeDialog').showModal()
 function acknowledgeUpdate(){try{localStorage.setItem('profit-blank-update-read-'+APP_VERSION,'1')}catch(e){toast('浏览器无法保存阅读状态，下次可能再次提示')}$('updatesDialog').close()}
 $('updatesClose').onclick=$('updatesConfirm').onclick=acknowledgeUpdate;$('updatesDialog').addEventListener('cancel',e=>{e.preventDefault();acknowledgeUpdate()});$('updatesBtn').onclick=()=>$('updatesDialog').showModal();try{if(localStorage.getItem('profit-blank-update-read-'+APP_VERSION)!=='1')$('updatesDialog').showModal()}catch(e){$('updatesDialog').showModal()}
 
-/* V0.0.14: all parsing and calculation is local. */
+/* V0.0.15: all parsing and calculation is local. */
 const productColumns=[['id','记录ID（勿改）'],['site','国家'],['shop','店铺'],['category','类目'],['family','产品系列'],['sku','SKU'],['name','中文名'],['strategy','策略'],['currency','币种'],['original','原价（外币）'],['discounted','调整后价格（外币）'],['coupon','优惠券（外币，非必填）'],['competitor','竞对价格（外币）'],['supply','供货价（RMB）'],['first','头程（RMB）'],['operation','出库操作费（外币）'],['fuel','燃油费（外币）'],['logistics','物流费用（外币）'],['fxMode','汇率模式'],['fixedRate','固定汇率（外币兑RMB）'],['historyRate','历史换算汇率']];
 const expenseColumns=[['site','国家'],['shop','店铺'],['category','类目'],['currency','币种'],['platform','平台佣金（%）'],['affiliate','联盟佣金（%）'],['epr','EPR代付服务费（%）'],['marketing','智能营销费（%）'],['other','其他费率（%）'],['department','商品部费率（%）'],['affiliateExtra','每单额外付费（外币）']];
 const importProductColumns=productColumns.concat(expenseColumns.filter(([k])=>!productColumns.some(([p])=>p===k)));
@@ -145,26 +219,26 @@ function fxSetting(d,c,sh){return d.shopFxSettings?.[shopKey(c,sh)]||{mode:d.aut
 function effectiveRate(p){const setting=fxSetting(data,p.site,p.shop||$('shopSelect').value);return setting.mode==='fixed'?setting.rate:data.rates[sites[p.site]]}
 function fullyValidate(d){validate(d);for(const p of d.records){if(!p.shop||!safeName(p.shop)||!safeName(p.category)||!safeName(p.site))throw Error('店铺、类目、国家名称无效');}for(const [key,cfg]of Object.entries(d.shopFxSettings||{})){const pair=JSON.parse(key);if(pair.length!==2||!validCountry(pair[0])||!['live','fixed'].includes(cfg.mode))throw Error('店铺汇率策略无效');if(cfg.mode==='fixed'&&(!Number.isFinite(cfg.rate)||cfg.rate<=0))throw Error('固定汇率必须大于0');}return d}
 function legacyUpgrade(input){const d=migrate(cloneValue(input));d.franceRepairVersion=1;d.shopNamingVersion=1;d.importedBatches=[...new Set([...(d.importedBatches||[]),'europe-cost-20261126'])];normalizeData(d);ensureCountryFees(d);ensureShops(d);d.shopFxSettings=d.shopFxSettings||{};return d}
-function preferenceSnapshot(){return {theme:cloneValue(activeTheme),memo:normalizeMemo(typeof memoState==='undefined'?data.personalSettings?.memo:memoState),original:$('original').checked,details:$('details').checked,category:$('category').value,family:$('family').value,search:$('search').value,updateVersion:APP_VERSION,updateRead:localStorage.getItem('profit-blank-update-read-'+APP_VERSION)==='1'}}
+function preferenceSnapshot(){return {theme:cloneValue(activeTheme),memo:memoSnapshot(),original:$('original').checked,details:$('details').checked,category:$('category').value,family:$('family').value,search:$('search').value,updateVersion:APP_VERSION,updateRead:localStorage.getItem('profit-blank-update-read-'+APP_VERSION)==='1'}}
 function snapshot(){const d=cloneValue(data);d.activeCountry=$('site').value;d.activeShops={...d.activeShops,[d.activeCountry]:$('shopSelect').value};d.personalSettings=preferenceSnapshot();d.backupVersion=1;d.appVersion=APP_VERSION;d.exportedAt=new Date().toISOString();return d}
-function restorePreferences(prefs){if(!prefs)return;memoState=normalizeMemo(prefs.memo);renderMemo();if(prefs.updateVersion===APP_VERSION&&prefs.updateRead){try{localStorage.setItem('profit-blank-update-read-'+APP_VERSION,'1')}catch(e){}$('updatesDialog').close()}if(prefs.theme){activeTheme=normalizeTheme(prefs.theme);applyTheme(activeTheme);try{localStorage.setItem(THEME_KEY,JSON.stringify(activeTheme))}catch(e){}}$('original').checked=!!prefs.original;$('details').checked=!!prefs.details;render();$('category').value=prefs.category||'';$('family').value=prefs.family||'';$('search').value=prefs.search||'';render()}
+function restorePreferences(prefs){if(!prefs)return;if(memoInitialized)adoptMemo(prefs.memo);if(prefs.updateVersion===APP_VERSION&&prefs.updateRead){try{localStorage.setItem('profit-blank-update-read-'+APP_VERSION,'1')}catch(e){}$('updatesDialog').close()}if(prefs.theme){activeTheme=normalizeTheme(prefs.theme);applyTheme(activeTheme);try{localStorage.setItem(THEME_KEY,JSON.stringify(activeTheme))}catch(e){}}$('original').checked=!!prefs.original;$('details').checked=!!prefs.details;render();$('category').value=prefs.category||'';$('family').value=prefs.family||'';$('search').value=prefs.search||'';render()}
 function savePreferences(){data.personalSettings=preferenceSnapshot();try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('设置未保存：存储空间不足，请导出完整备份');return false}}
 function rollbackStore(value){return new Promise((resolve,reject)=>{const req=indexedDB.open('profit-blank-snapshots-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('snapshots',value?'readwrite':'readonly'),store=tx.objectStore('snapshots');let result;const r=value?store.put(value,'before-import'):store.get('before-import');r.onsuccess=()=>{result=r.result};tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)}}})}
 let revision13=0;
-async function commitImport(next,restoreUI=false){fullyValidate(next);const previous=snapshot();if(!restoreUI)next.personalSettings=previous.personalSettings;await rollbackStore(previous);try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){throw Error('保存失败，现有数据未改变。请导出备份并减少背景图片大小或释放浏览器存储。')}data=next;revision13++;if(data.activeCountry)$('site').value=data.activeCountry;render();if(restoreUI)restorePreferences(data.personalSettings);showRates();toast('导入成功，已保存导入前快照')}
+async function commitImport(next,restoreUI=false){fullyValidate(next);const previous=snapshot();if(!restoreUI)next.personalSettings=previous.personalSettings;await rollbackStore(previous);try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){throw Error('保存失败，现有数据未改变。请导出备份并减少背景图片大小或释放浏览器存储。')}data=next;revision13++;if(data.activeCountry)$('site').value=data.activeCountry;if(!restoreUI){$('category').value='';$('family').value='';$('search').value='';}render();if(restoreUI)restorePreferences(data.personalSettings);showRates();if(fxSetting(data,$('site').value,$('shopSelect').value).mode==='live')updateRates();toast('导入成功，已保存导入前快照')}
 function dataError(e){$('dataMessage').className='import-danger';$('dataMessage').textContent='导入失败：'+e.message+'。现有数据保持不变。'}
 function manageData(){const scope=currentScope();$('dataScope').textContent=scope.country+' / '+(scope.shop||'未选择店铺');$('dmExportShop').disabled=$('dmTemplate').disabled=!scope.shop;$('dataMessage').textContent='';$('dataManager').showModal()}
 $('dataManagerBtn').onclick=manageData;$('dmCsv').onclick=()=>$('csvBtn').onclick();$('dmHtml').onclick=()=>$('portableBtn').onclick();
-function shopExport(){const {country:c,shop:sh}=currentScope(),fees=data.shopFeeProfiles[shopKey(c,sh)]||{};return{version:2,country:c,shop:sh,records:cloneValue(countryRecords()),feeProfiles:cloneValue(fees),shopFeeProfiles:{[shopKey(c,sh)]:cloneValue(fees)},rates:cloneValue(data.rates),rateMetaByCurrency:data.rateMetaByCurrency,shopFxSettings:{[shopKey(c,sh)]:fxSetting(data,c,sh)},autoRates:fxSetting(data,c,sh).mode==='live',franceRepairVersion:1,shopNamingVersion:1,importedBatches:['europe-cost-20261126']}}
-$('dmExportShop').onclick=()=>download(JSON.stringify(shopExport(),null,2),'application/json',currentScope().shop+'.json');$('dmExportAll').onclick=()=>download(JSON.stringify(snapshot(),null,2),'application/json','全部店铺完整备份.json');
+function shopExport(){const {country:c,shop:sh}=currentScope(),fees=data.shopFeeProfiles[shopKey(c,sh)]||{};return{version:2,country:c,shop:sh,marginTarget:targetOf(shopKey(c,sh)),records:cloneValue(countryRecords()),feeProfiles:cloneValue(fees),shopFeeProfiles:{[shopKey(c,sh)]:cloneValue(fees)},rates:cloneValue(data.rates),rateMetaByCurrency:data.rateMetaByCurrency,shopFxSettings:{[shopKey(c,sh)]:fxSetting(data,c,sh)},autoRates:fxSetting(data,c,sh).mode==='live',franceRepairVersion:1,shopNamingVersion:1,importedBatches:['europe-cost-20261126']}}
+$('dmExportShop').onclick=()=>download(JSON.stringify(shopExport(),null,2),'application/json',currentScope().shop+'.json');$('dmExportAll').onclick=()=>exportWithMemo(false);
 let jsonImportMode='shop',jsonCandidate=null,jsonRevision=0,jsonHash=null;
 $('dmImportShop').onclick=()=>{if(!$('site').value)return;jsonImportMode='shop';$('backupFile').click()};$('dmImportAll').onclick=()=>{jsonImportMode='all';$('backupFile').click()};
-function buildShopCandidate(raw,fileName){const country=currentScope().country,shop=fileName.replace(/\.json$/i,'').trim();if(!shop||!safeName(shop))throw Error('店铺文件名无效');const d=migrate(cloneValue(raw));if(d.country&&normalizeCountryName(d.country)!==country)throw Error('文件国家与当前国家不同，请先切换国家');if(d.records.some(p=>normalizeCountryName(p.site)!==country))throw Error('文件包含其他国家商品');const originalShop=d.shop||d.records[0]?.shop,fees=d.shopFeeProfiles?.[shopKey(country,originalShop)]||d.countryFeeProfiles?.[country]||d.feeProfiles||{};d.records=d.records.map(p=>({...p,site:country,shop,id:JSON.stringify([country,shop,p.sku])}));normalizeData(d);validate(d);const next=snapshot();next.records=next.records.filter(p=>!(p.site===country&&p.shop===shop)).concat(d.records);next.shops[country]=next.shops[country]||[];if(!next.shops[country].includes(shop))next.shops[country].push(shop);next.shopFeeProfiles[shopKey(country,shop)]=cloneValue(fees);next.shopFxSettings=next.shopFxSettings||{};let cfg=d.shopFxSettings?.[shopKey(country,originalShop)];if(!cfg&&typeof d.autoRates==='boolean')cfg={mode:d.autoRates?'live':'fixed',currency:sites[country],rate:d.rates?.[sites[country]]||null};if(cfg)next.shopFxSettings[shopKey(country,shop)]=cfg;for(const [cur,rate]of Object.entries(d.rates||{}))if(!next.rates[cur])next.rates[cur]=rate;next.activeCountry=country;next.activeShops[country]=shop;fullyValidate(next);return {next,summary:country+' / '+shop+'：导入 '+d.records.length+' 个SKU，仅替换此店铺。'+(d.shop&&d.shop!==shop?' 文件内店铺名为'+d.shop+'，将按文件名重命名为'+shop+'。':'')}}
-$('backupFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(jsonImportMode==='shop'&&file.size>30*1024*1024)throw Error('店铺JSON超过30MB限制');const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));let summary;if(jsonImportMode==='shop'){const built=buildShopCandidate(raw,file.name);jsonCandidate=built.next;summary=built.summary;}else{jsonCandidate=legacyUpgrade(raw);fullyValidate(jsonCandidate);if(raw.personalSettings)jsonCandidate.personalSettings={...raw.personalSettings,theme:normalizeTheme(raw.personalSettings.theme)};summary='完整恢复 '+jsonCandidate.records.length+' 个商品、'+Object.values(jsonCandidate.shops).flat().length+' 个店铺。将替换全部业务数据'+(raw.personalSettings?'并恢复主题、背景和个人设置。':'；旧备份未含个人设置，将保留当前设置。');if(!raw.personalSettings)jsonCandidate.personalSettings=preferenceSnapshot();}jsonRevision=revision13;jsonHash=JSON.stringify(data);$('jsonSummary').className='';$('jsonSummary').textContent=summary;$('jsonPreview').showModal();}catch(err){dataError(err)}finally{e.target.value=''}};
+function buildShopCandidate(raw,fileName){const country=currentScope().country,shop=fileName.replace(/\.json$/i,'').trim();if(!shop||!safeName(shop))throw Error('店铺文件名无效');const d=migrate(cloneValue(raw));if(d.country&&normalizeCountryName(d.country)!==country)throw Error('文件国家与当前国家不同，请先切换国家');if(d.records.some(p=>normalizeCountryName(p.site)!==country))throw Error('文件包含其他国家商品');const originalShop=d.shop||d.records[0]?.shop,fees=d.shopFeeProfiles?.[shopKey(country,originalShop)]||d.countryFeeProfiles?.[country]||d.feeProfiles||{};d.records=d.records.map(p=>({...p,site:country,shop,id:JSON.stringify([country,shop,p.sku])}));normalizeData(d);validate(d);const next=snapshot();next.records=next.records.filter(p=>!(p.site===country&&p.shop===shop)).concat(d.records);next.shops[country]=next.shops[country]||[];if(!next.shops[country].includes(shop))next.shops[country].push(shop);next.shopFeeProfiles[shopKey(country,shop)]=cloneValue(fees);next.shopFxSettings=next.shopFxSettings||{};let cfg=d.shopFxSettings?.[shopKey(country,originalShop)];if(!cfg&&typeof d.autoRates==='boolean')cfg={mode:d.autoRates?'live':'fixed',currency:sites[country],rate:d.rates?.[sites[country]]||null};if(cfg)next.shopFxSettings[shopKey(country,shop)]=cfg;for(const [cur,rate]of Object.entries(d.rates||{}))if(!next.rates[cur])next.rates[cur]=rate;if(Number.isFinite(d.marginTarget)&&d.marginTarget>=0&&d.marginTarget<100)next.marginTargets={...next.marginTargets,[shopKey(country,shop)]:d.marginTarget};if(next.priceUndo)delete next.priceUndo[shopKey(country,shop)];next.activeCountry=country;next.activeShops[country]=shop;fullyValidate(next);return {next,summary:country+' / '+shop+'：导入 '+d.records.length+' 个SKU，仅替换此店铺。'+(d.shop&&d.shop!==shop?' 文件内店铺名为'+d.shop+'，将按文件名重命名为'+shop+'。':'')}}
+$('backupFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(jsonImportMode==='shop'&&file.size>30*1024*1024)throw Error('店铺JSON超过30MB限制');const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));let summary;if(jsonImportMode==='shop'){const built=buildShopCandidate(raw,file.name);jsonCandidate=built.next;summary=built.summary;}else{jsonCandidate=legacyUpgrade(raw);fullyValidate(jsonCandidate);if(raw.personalSettings)jsonCandidate.personalSettings={...raw.personalSettings,theme:normalizeTheme(raw.personalSettings.theme)};summary='完整恢复 '+jsonCandidate.records.length+' 个商品、'+Object.values(jsonCandidate.shops).flat().length+' 个店铺。将替换全部业务数据'+(raw.personalSettings?'并恢复主题、背景和个人设置。':'；旧备份未含个人设置，将保留当前设置。');if(!raw.personalSettings)jsonCandidate.personalSettings=preferenceSnapshot();else if(!raw.personalSettings.memo)jsonCandidate.personalSettings.memo=memoSnapshot();}jsonRevision=revision13;jsonHash=JSON.stringify(data);$('jsonSummary').className='';$('jsonSummary').textContent=summary;$('jsonPreview').showModal();}catch(err){dataError(err)}finally{e.target.value=''}};
 $('jsonApply').onclick=async()=>{if(!jsonCandidate)return;try{if(jsonRevision!==revision13||jsonHash!==JSON.stringify(data))throw Error('预览后数据已变化，请重新导入');$('jsonApply').disabled=true;await commitImport(jsonCandidate,jsonImportMode!=='shop');jsonCandidate=null;$('jsonPreview').close();}catch(e){$('jsonSummary').className='import-danger';$('jsonSummary').textContent=e.message}finally{$('jsonApply').disabled=false}};
 $('dmUndo').onclick=async()=>{try{const previous=await rollbackStore();if(!previous)throw Error('尚无导入前备份');jsonCandidate=legacyUpgrade(previous);fullyValidate(jsonCandidate);jsonImportMode='all';jsonRevision=revision13;jsonHash=JSON.stringify(data);$('jsonSummary').className='';$('jsonSummary').textContent='恢复上次导入前快照：'+previous.records.length+' 个商品，同时恢复个人设置。当前状态将成为新的回退快照。';$('jsonPreview').showModal()}catch(e){dataError(e)}};
 function standardWorkbook(blank=false){const wb=XLSX.utils.book_new(),rows=blank?[]:countryRecords();const productRows=rows.map(p=>{const cfg=fxSetting(data,p.site,p.shop);return productColumns.map(([k])=>k==='currency'?sites[p.site]:k==='fxMode'?cfg.mode==='fixed'?'固定':'实时':k==='fixedRate'?(cfg.mode==='fixed'?cfg.rate:null):k==='historyRate'?null:p[k]??null)});const feeRows=blank?[]:[...new Set(rows.map(p=>p.category))].map(cat=>{const f=getFees({site:currentScope().country,shop:currentScope().shop,category:cat});return expenseColumns.map(([k])=>k==='site'?currentScope().country:k==='shop'?currentScope().shop:k==='category'?cat:k==='currency'?sites[currentScope().country]:f[k]??null)});
-const instructions=[['跨境利润标准模板','1.0','V0.0.14'],['用途','商品数据可包含多个国家和店铺；每行必须填国家、店铺、SKU、类目。'],['匹配规则','国家+店铺+SKU；记录ID用于识别原SKU改名，已有记录不要修改ID或迁移国家店铺。'],['金额','供货价/头程为RMB；价格、出库、燃油、物流及每单额外付费为站点币种。'],['空白与清空','合并时空白保留旧值。策略、优惠券和可选价格填【清空】可清空。新商品必填成本/运费，无费用明确填0。'],['费率','填写10代表10%；Excel百分比格式10%也支持。商品部独立扣除，额外付费是外币金额。'],['汇率','汇率模式填实时或固定；固定模式必须填1外币对应RMB金额。不同店铺可独立设置。'],['非标准表','在导入映射中选择字段、历史汇率和源金额单位，不会自动猜测单位。'],['价格','调整后价高于原价为涨价；留空采用原价。优惠券填站点外币每单实际抵扣，非必填。券后实收=调整后价-优惠券，利润和百分比费用按券后实收计算。直播使用独立SKU。'],['替换','只替换文件涉及的店铺；保留其他店铺。文件缺少目标店铺时不会清空该店。'],['公式','不执行Excel公式，仅读取文件中已保存的结果；无缓存结果会报错。'],['新类目费用','在类目费用工作表填写完整费用，不能用空白表示0。'],['模板版本','1.0']];
+const instructions=[['跨境利润标准模板','1.0','V0.0.15'],['用途','商品数据可包含多个国家和店铺；每行必须填国家、店铺、SKU、类目。'],['匹配规则','国家+店铺+SKU；记录ID用于识别原SKU改名，已有记录不要修改ID或迁移国家店铺。'],['金额','供货价/头程为RMB；价格、出库、燃油、物流及每单额外付费为站点币种。'],['空白与清空','合并时空白保留旧值。策略、优惠券和可选价格填【清空】可清空。新商品必填成本/运费，无费用明确填0。'],['费率','填写10代表10%；Excel百分比格式10%也支持。商品部独立扣除，额外付费是外币金额。'],['汇率','汇率模式填实时或固定；固定模式必须填1外币对应RMB金额。不同店铺可独立设置。'],['非标准表','在导入映射中选择字段、历史汇率和源金额单位，不会自动猜测单位。'],['价格','调整后价高于原价为涨价；留空采用原价。优惠券填站点外币每单实际抵扣，非必填。券后实收=调整后价-优惠券，利润和百分比费用按券后实收计算。直播使用独立SKU。'],['替换','只替换文件涉及的店铺；保留其他店铺。文件缺少目标店铺时不会清空该店。'],['公式','不执行Excel公式，仅读取文件中已保存的结果；无缓存结果会报错。'],['新类目费用','在类目费用工作表填写完整费用，不能用空白表示0。'],['模板版本','1.0']];
 for(const [name,aoa]of [['商品数据',[productColumns.map(x=>x[1]),...productRows]],['类目费用',[expenseColumns.map(x=>x[1]),...feeRows]],['填写说明',instructions]]){const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=name==='填写说明'?[{wch:24},{wch:110},{wch:18}]:aoa[0].map(()=>({wch:23}));if(name!=='填写说明')ws['!autofilter']={ref:XLSX.utils.encode_range({r:0,c:0},{r:Math.max(1,aoa.length-1),c:aoa[0].length-1})};if(name==='商品数据')for(let r=1;r<aoa.length;r++)for(const col of [0,5]){const addr=XLSX.utils.encode_cell({r,c:col});if(ws[addr]){ws[addr].t='s';ws[addr].z='@'}}XLSX.utils.book_append_sheet(wb,ws,name)}return wb}
 function exportStandard(blank){const wb=standardWorkbook(blank),bytes=XLSX.write(wb,{type:'array',bookType:'xlsx',compression:true});download(bytes,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',blank?'空白标准表格.xlsx':currentScope().shop+'_标准表格.xlsx')}
 $('dmTemplate').onclick=()=>exportStandard(false);$('dmBlank').onclick=()=>exportStandard(true);$('dmTables').onclick=()=>$('tableFile').click();
@@ -194,7 +268,7 @@ for(const row of parsed.products){if(!checkScope(row))continue;const sk=shopKey(
 if(row.fxMode!==undefined||row.fixedRate!==undefined){const fm=String(row.fxMode||'').toLowerCase(),modeFx=['实时','live'].includes(fm)?'live':['固定','fixed'].includes(fm)?'fixed':null;if(!modeFx)issue(row,'fxMode','填写实时或固定');else{const cfg={mode:modeFx,currency:sites[row.site],rate:modeFx==='fixed'?row.fixedRate:null};if(modeFx==='fixed'&&(!Number.isFinite(cfg.rate)||cfg.rate<=0))issue(row,'fixedRate','固定模式须填写正数汇率');if(shopConfigSeen.has(sk)&&JSON.stringify(shopConfigSeen.get(sk))!==JSON.stringify(cfg))issue(row,'fxMode','同店铺汇率策略冲突');shopConfigSeen.set(sk,cfg);next.shopFxSettings=next.shopFxSettings||{};next.shopFxSettings[sk]=cfg;}}
 if(!old&&!data.shops[p.site]?.includes(p.shop)){next.shopFxSettings=next.shopFxSettings||{};next.shopFxSettings[sk]=next.shopFxSettings[sk]||{mode:'live',currency:sites[p.site],rate:null};}staged.push(p);old?sum.updated++:sum.added++;previewItems.push({sheet:row._sheet,row:row._row,country:p.site,shop:p.shop,sku:p.sku,name:p.name,action:old?'更新':'新增'});}
 const stagedIds=new Set(staged.map(p=>p.id));if(mode==='replace'){next.records=data.records.filter(p=>!affectedProductShops.has(shopKey(p.site,p.shop))).concat(staged);for(const sk of affectedProductShops){const [c,sh]=JSON.parse(sk),sum=summary(c,sh);sum.removed=data.records.filter(p=>p.site===c&&p.shop===sh&&!stagedIds.has(p.id)).length;}}else next.records=data.records.filter(p=>!stagedIds.has(p.id)).concat(staged);
-for(const sum of summaries.values()){sum.kept=data.records.filter(p=>p.site===sum.country&&p.shop===sum.shop&&!stagedIds.has(p.id)).length;if(mode==='replace'&&affectedProductShops.has(shopKey(sum.country,sum.shop)))sum.kept=0;next.shops[sum.country]=next.shops[sum.country]||[];if(!next.shops[sum.country].includes(sum.shop))next.shops[sum.country].push(sum.shop);}if(!parsed.products.length&&!parsed.fees.length)importIssues.push({sheet:'',row:'',field:'文件',value:'',message:'没有可导入的数据行'});if(!importIssues.length)try{fullyValidate(next)}catch(e){importIssues.push({sheet:'',row:'',field:'整体校验',value:'',message:e.message})}return{next,summaries:[...summaries.values()]}}
+for(const sum of summaries.values()){if(next.priceUndo)delete next.priceUndo[shopKey(sum.country,sum.shop)];sum.kept=data.records.filter(p=>p.site===sum.country&&p.shop===sum.shop&&!stagedIds.has(p.id)).length;if(mode==='replace'&&affectedProductShops.has(shopKey(sum.country,sum.shop)))sum.kept=0;next.shops[sum.country]=next.shops[sum.country]||[];if(!next.shops[sum.country].includes(sum.shop))next.shops[sum.country].push(sum.shop);}if(!parsed.products.length&&!parsed.fees.length)importIssues.push({sheet:'',row:'',field:'文件',value:'',message:'没有可导入的数据行'});if(!importIssues.length)try{fullyValidate(next)}catch(e){importIssues.push({sheet:'',row:'',field:'整体校验',value:'',message:e.message})}return{next,summaries:[...summaries.values()]}}
 function getDefaultFee(f,k){return f[k]??(k==='other'||k==='affiliateExtra'?0:k==='department'?8:undefined)}
 let importSummaries=[];
 function renderImportPreview(){$('importErrors').innerHTML=importIssues.length?`<div class="import-danger"><strong>⛔ ${importIssues.length} 处错误，禁止导入</strong><p>请修改源文件或字段映射后重新校验。以下显示前500项。</p><div class="scroll"><table><thead><tr><th>工作表</th><th>行</th><th>字段</th><th>原值</th><th>原因 / 修改建议</th></tr></thead><tbody>${importIssues.slice(0,500).map(e=>`<tr class="error-row"><td>${esc(e.sheet)}</td><td>${esc(e.row)}</td><td>${esc(e.field)}</td><td>${esc(e.value)}</td><td>${esc(e.message)}</td></tr>`).join('')}</tbody></table></div></div>`:'<p class="import-success">✓ 校验通过。请检查下方各店铺影响范围，再确认导入。</p>';$('importSummary').innerHTML='<h3>按国家和店铺预览</h3><table><thead><tr><th>国家</th><th>店铺</th><th>新增</th><th>更新</th><th>保留</th><th>移除</th></tr></thead><tbody>'+importSummaries.map(s=>`<tr><td>${esc(s.country)}</td><td>${esc(s.shop)}</td><td>${s.added}</td><td>${s.updated}</td><td>${s.kept}</td><td class="${s.removed?'bad':''}">${s.removed}</td></tr>`).join('')+'</tbody></table>';$('importRows').innerHTML=$('onlyErrors').checked?'':'<table><thead><tr><th>来源</th><th>国家</th><th>店铺</th><th>SKU</th><th>商品</th><th>操作</th></tr></thead><tbody>'+previewItems.slice(0,500).map(p=>`<tr><td>${esc(p.sheet)} #${p.row}</td><td>${esc(p.country)}</td><td>${esc(p.shop)}</td><td>${esc(p.sku)}</td><td>${esc(p.name)}</td><td>${p.action}</td></tr>`).join('')+'</tbody></table>'}
@@ -220,13 +294,13 @@ $('themeReset').onclick=()=>{themeDraft=normalizeTheme(themes.slate);$('themePre
 $('themeForm').onsubmit=e=>{e.preventDefault();const old=activeTheme,oldPrefs=data.personalSettings;activeTheme=normalizeTheme(themeDraft);if(!savePreferences()){activeTheme=old;data.personalSettings=oldPrefs;return}applyTheme(activeTheme);try{localStorage.setItem(THEME_KEY,JSON.stringify(activeTheme))}catch(e){}$('themeDialog').close();toast('主题、背景和透明度已保存')};
 activeTheme=normalizeTheme(data.personalSettings?.theme||activeTheme);applyTheme(activeTheme);
 if(data.personalSettings)restorePreferences(data.personalSettings);
-for(const id of ['original','details','category','family','search'])$(id).addEventListener('change',savePreferences);
+for(const id of ['original','details','category','family','search'])$(id).addEventListener('change',()=>savePreferences());
 for(const b of document.querySelectorAll('#v13dataDialogs [data-close]'))b.onclick=()=>$(b.dataset.close).close();
 
 function displayShopRate(message=''){const c=$('site').value,sh=$('shopSelect').value,cur=sites[c],cfg=fxSetting(data,c,sh),rate=effectiveRate({site:c,shop:sh}),m=data.rateMetaByCurrency?.[cur]||data.rateMeta||{};const label=cfg.mode==='fixed'?'店铺固定汇率':(m.source||'上次保存汇率')+(m.date?' · 报价日期 '+m.date:' · 未获取最新报价');$('rateStatus').textContent=c+' / '+sh+' ｜ 1 '+cur+' = '+(rate?'¥'+Number(rate).toFixed(4):'待设置')+' ｜ '+label+(message?' ｜ '+message:'');$('countryRate').textContent=c+' · '+cur+' ｜ 当前店铺使用'+(cfg.mode==='fixed'?'固定':'最新参考')+'汇率 '+(rate?Number(rate).toFixed(4):'待设置');}
 showRates=displayShopRate;
 const fetchLiveRates=updateRates;
-updateRates=async function(){if(fxSetting(data,$('site').value,$('shopSelect').value).mode==='fixed'){showRates('固定模式，请在汇率设置切换为实时后更新');return}return fetchLiveRates()};
+updateRates=async function(){if(fxSetting(data,$('site').value,$('shopSelect').value).mode==='fixed'){rateRequest++;$('refreshRates').disabled=false;showRates();return}return fetchLiveRates()};
 $('refreshRates').onclick=updateRates;
 $('ratesBtn').onclick=()=>{const c=$('site').value,sh=$('shopSelect').value,currency=sites[c],cfg=fxSetting(data,c,sh);$('rateGrid').innerHTML='<label class="field">'+esc(c)+' / '+esc(sh)+' · 1 '+esc(currency)+' → RMB<input type="number" id="activeRate" min="0.000001" step="any" value="'+(effectiveRate({site:c,shop:sh})||'')+'"></label>';$('autoRates').checked=cfg.mode==='live';$('rates').showModal()};
 $('rateForm').onsubmit=e=>{e.preventDefault();const c=$('site').value,sh=$('shopSelect').value,cur=sites[c],live=$('autoRates').checked,rate=cur==='CNY'?1:Number($('activeRate').value);if(!cur||(!live&&(!Number.isFinite(rate)||rate<=0))){alert('固定汇率必须是大于0的数字');return}data.shopFxSettings=data.shopFxSettings||{};data.shopFxSettings[shopKey(c,sh)]={mode:live?'live':'fixed',currency:cur,rate:live?null:rate};$('rates').close();save();showRates();if(live)updateRates()};
@@ -236,39 +310,356 @@ showRates();updateRates();
 
 function priceBadge(a){return basePriceBadge(a)+(a.coupon>0?'<small>优惠券抵扣 '+money(a.coupon)+'（外币）</small><small>券后实收 '+money(a.price)+'（外币）</small>':'<small>未使用优惠券</small>')}
 
-function normalizeMemo(value){const v=value&&typeof value==='object'?value:{},num=(k,d,min,max)=>typeof v[k]==='number'&&Number.isFinite(v[k])?Math.max(min,Math.min(max,v[k])):d;return {text:typeof v.text==='string'?v.text:'',mode:['open','ball','closed'].includes(v.mode)?v.mode:'ball',view:['edit','scroll','pages'].includes(v.view)?v.view:'edit',font:num('font',16,12,30),x:num('x',60,0,10000),y:num('y',100,0,10000),width:num('width',420,280,2000),height:num('height',480,250,2000),ballX:num('ballX',Math.max(0,window.innerWidth-66),0,10000),ballY:num('ballY',180,0,10000),page:Math.floor(num('page',0,0,Number.MAX_SAFE_INTEGER)),scroll:num('scroll',0,0,Number.MAX_SAFE_INTEGER),editScroll:num('editScroll',0,0,Number.MAX_SAFE_INTEGER)}}
-var memoState=normalizeMemo(data.personalSettings?.memo),memoTimer=null,memoRendering=false;
-function memoChunks(){const text=memoState.text,length=Math.max(1,Math.ceil(text.length/800));return new Proxy({length},{get(target,key){if(key==='length')return length;const i=Number(key);if(!Number.isInteger(i)||i<0||i>=length)return undefined;if(!text)return '暂无内容，请切换到编辑文字输入或导入TXT。';let start=i*800,end=Math.min(text.length,start+800);if(start>0&&/[\uDC00-\uDFFF]/.test(text[start])&&/[\uD800-\uDBFF]/.test(text[start-1]))start--;if(end<text.length&&/[\uDC00-\uDFFF]/.test(text[end])&&/[\uD800-\uDBFF]/.test(text[end-1]))end--;return text.slice(start,end)}})}
+function normalizeMemo(value){const v=value&&typeof value==='object'?value:{},num=(k,d,min,max)=>typeof v[k]==='number'&&Number.isFinite(v[k])?Math.max(min,Math.min(max,v[k])):d;return {text:typeof v.text==='string'?v.text:'',mode:['open','ball','closed'].includes(v.mode)?v.mode:'ball',view:['edit','scroll','pages'].includes(v.view)?v.view:'edit',font:num('font',16,12,30),x:num('x',60,0,10000),y:num('y',100,0,10000),width:num('width',420,280,2000),height:num('height',480,250,2000),ballX:num('ballX',Math.max(0,window.innerWidth-66),0,10000),ballY:num('ballY',Math.max(0,window.innerHeight-108),0,10000),page:Math.floor(num('page',0,0,Number.MAX_SAFE_INTEGER)),scroll:num('scroll',0,0,Number.MAX_SAFE_INTEGER),editScroll:num('editScroll',0,0,Number.MAX_SAFE_INTEGER)}}
 function memoBounds(){memoState.width=Math.min(memoState.width,window.innerWidth);memoState.height=Math.min(memoState.height,window.innerHeight);memoState.x=Math.max(0,Math.min(memoState.x,window.innerWidth-memoState.width));memoState.y=Math.max(0,Math.min(memoState.y,window.innerHeight-memoState.height));memoState.ballX=Math.max(0,Math.min(memoState.ballX,window.innerWidth-50));memoState.ballY=Math.max(0,Math.min(memoState.ballY,window.innerHeight-50))}
-function renderMemo(){if(!memoState)return;memoRendering=true;memoBounds();const panel=$('memoPanel'),ball=$('memoBall');panel.hidden=memoState.mode!=='open';ball.hidden=memoState.mode!=='ball';Object.assign(panel.style,{left:memoState.x+'px',top:memoState.y+'px',width:memoState.width+'px',height:memoState.height+'px'});Object.assign(ball.style,{left:memoState.ballX+'px',top:memoState.ballY+'px'});$('memoView').value=memoState.view;$('memoFont').value=memoState.font;if(memoState.view==='edit'&&$('memoText').value!==memoState.text)$('memoText').value=memoState.text;$('memoText').style.fontSize=$('memoReader').style.fontSize=memoState.font+'px';$('memoText').hidden=memoState.view!=='edit';$('memoReader').hidden=memoState.view==='edit';$('memoPages').hidden=memoState.view!=='pages';if(memoState.view==='pages'){const pages=memoChunks();memoState.page=Math.min(memoState.page,pages.length-1);$('memoReader').textContent=pages[memoState.page];$('memoPageCount').textContent=(memoState.page+1)+' / '+pages.length+' 页';$('memoPrev').disabled=memoState.page===0;$('memoNext').disabled=memoState.page===pages.length-1;$('memoReader').scrollTop=0;}else{if(memoState.view==='scroll')$('memoReader').textContent=memoState.text||'暂无内容，请切换到“编辑文字”输入。';$('memoReader').scrollTop=memoState.scroll;}$('memoText').scrollTop=memoState.editScroll;$('memoStatus').textContent=memoState.text.length+' 字符 · 本地保存';memoRendering=false;}
-function persistMemo(){clearTimeout(memoTimer);if(savePreferences())$('memoStatus').textContent=memoState.text.length+' 字符 · 已保存';else $('memoStatus').textContent='保存失败，请导出完整备份保留文字';}
-function queueMemo(){clearTimeout(memoTimer);memoTimer=setTimeout(persistMemo,350)}
-$('memoOpen').onclick=()=>{memoState.mode='open';renderMemo();persistMemo()};$('memoMin').onclick=()=>{memoState.mode='ball';renderMemo();persistMemo()};$('memoClose').onclick=()=>{memoState.mode='closed';renderMemo();persistMemo()};
-$('memoText').oninput=()=>{memoState.text=$('memoText').value;memoState.page=Math.min(memoState.page,memoChunks().length-1);$('memoStatus').textContent='正在保存…';queueMemo()};$('memoText').onblur=persistMemo;
-$('memoView').onchange=()=>{memoState.view=$('memoView').value;renderMemo();persistMemo()};$('memoFont').onchange=()=>{memoState.font=Math.max(12,Math.min(30,Number($('memoFont').value)||16));renderMemo();persistMemo()};
-$('memoReader').onscroll=()=>{if(!memoRendering&&memoState.view==='scroll'){memoState.scroll=$('memoReader').scrollTop;queueMemo()}};$('memoText').onscroll=()=>{if(!memoRendering){memoState.editScroll=$('memoText').scrollTop;queueMemo()}};
-for(const [id,delta]of [['memoPrev',-1],['memoNext',1]])$(id).onclick=()=>{memoState.page=Math.max(0,Math.min(memoChunks().length-1,memoState.page+delta));renderMemo();persistMemo()};
-for(const [id,delta]of [['memoSmaller',-60],['memoLarger',60]])$(id).onclick=()=>{memoState.width=Math.max(280,memoState.width+delta);memoState.height=Math.max(250,memoState.height+delta);renderMemo();persistMemo()};
 function memoDrag(el,ball){let drag=null;el.addEventListener('pointerdown',e=>{if(e.button!==0||(!ball&&e.target.closest('button')))return;drag={x:e.clientX,y:e.clientY,left:ball?memoState.ballX:memoState.x,top:ball?memoState.ballY:memoState.y,moved:false};el.setPointerCapture(e.pointerId);e.preventDefault()});el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(!drag.moved)return;if(ball){memoState.ballX=drag.left+dx;memoState.ballY=drag.top+dy}else{memoState.x=drag.left+dx;memoState.y=drag.top+dy}memoBounds();const target=ball?$('memoBall'):$('memoPanel');target.style.left=(ball?memoState.ballX:memoState.x)+'px';target.style.top=(ball?memoState.ballY:memoState.y)+'px'});el.addEventListener('pointerup',()=>{if(!drag)return;const open=ball&&!drag.moved;drag=null;if(open)memoState.mode='open';renderMemo();persistMemo()});el.addEventListener('pointercancel',()=>{drag=null;persistMemo()});}
-memoDrag($('memoHandle'),false);memoDrag($('memoBall'),true);$('memoBall').onclick=e=>{if(e.detail===0){memoState.mode='open';renderMemo();persistMemo()}};
-$('memoTxt').onclick=()=>$('memoFile').click();$('memoFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(!/\.txt$/i.test(file.name))throw Error('请选择TXT文件');const text=new TextDecoder($('memoEncoding').value||'utf-8',{fatal:true}).decode(await file.arrayBuffer()).replace(/^\uFEFF/,'');const combined=$('memoImportMode').value==='replace'?text:memoState.text+(memoState.text?'\n':'')+text;memoState.text=combined;memoState.page=0;memoState.scroll=0;memoState.editScroll=0;memoState.view='pages';renderMemo();await persistMemo();}catch(err){$('memoStatus').textContent='导入失败：'+err.message+'（编码不匹配时请切换编码后重试）'}finally{e.target.value=''}};
-if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{const panel=$('memoPanel');if(panel.hidden||memoRendering)return;const rect=panel.getBoundingClientRect();if(Math.abs(rect.width-memoState.width)<2&&Math.abs(rect.height-memoState.height)<2)return;memoState.width=rect.width;memoState.height=rect.height;memoBounds();panel.style.left=memoState.x+'px';panel.style.top=memoState.y+'px';queueMemo()}).observe($('memoPanel'));}
-window.addEventListener('resize',()=>{renderMemo();queueMemo()});window.addEventListener('pagehide',()=>persistMemo());renderMemo();
-
-/* Long memo text is stored in IndexedDB; full backups retain the full text. */
-var memoTextRef=data.personalSettings?.memo?.textRef||null,memoStoredText=memoState.text,memoLoading=false,memoSaveChain=Promise.resolve();
 function memoStorage(action,key,text){return new Promise((resolve,reject)=>{const req=indexedDB.open(KEY+'-memo-text',1);req.onupgradeneeded=()=>req.result.createObjectStore('texts');req.onerror=()=>reject(req.error||Error('无法打开本地文字存储'));req.onsuccess=()=>{const db=req.result,tx=db.transaction('texts',action==='get'?'readonly':'readwrite'),store=tx.objectStore('texts');let result;const r=action==='get'?store.get(key):action==='delete'?store.delete(key):store.put(text,key);r.onsuccess=()=>result=r.result;tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||Error('本地文字存储失败'))}}})}
-function compactPreferences(prefs){const p={...prefs,memo:{...prefs.memo}};if(memoTextRef&&p.memo.text===memoStoredText){p.memo.textRef=memoTextRef;delete p.memo.text;}return p}
-savePreferences=function(){const old=data.personalSettings;data.personalSettings=compactPreferences(preferenceSnapshot());try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){data.personalSettings=old;toast('设置未保存：浏览器存储空间不足，请导出完整备份');return false}};
-persistMemo=function(){clearTimeout(memoTimer);if(memoLoading)return Promise.resolve(false);memoSaveChain=memoSaveChain.catch(()=>{}).then(async()=>{try{if(memoState.text===memoStoredText&&memoTextRef){if(!savePreferences())throw Error('界面设置未能保存');$('memoStatus').textContent=memoState.text.length+' 字符 · 已保存';return true}let key,text;while(true){text=memoState.text;key=crypto.randomUUID();await memoStorage('put',key,text);if(text===memoState.text)break;await memoStorage('delete',key);}const oldRef=memoTextRef,oldText=memoStoredText;memoTextRef=key;memoStoredText=text;if(!savePreferences()){memoTextRef=oldRef;memoStoredText=oldText;await memoStorage('delete',key);throw Error('保存设置失败')}if(oldRef&&oldRef!==key)memoStorage('delete',oldRef).catch(()=>{});$('memoStatus').textContent=text.length+' 字符 · 已保存';return true}catch(e){$('memoStatus').textContent='文字尚未保存：'+e.message+'。请下载TXT或完整备份后再关闭。';return false}});return memoSaveChain};
+/* V15: the V14 text store remains readable. Never hydrate it during boot. */
+var memoInitialized=true, memoState, memoStoredText='', memoTextRef=null, memoDeferred=false, memoUndoRef=null;
+var memoRendering=false, memoLoading=false, memoTimer=null, memoSaveChain=Promise.resolve(), memoReady=Promise.resolve(true);
+var memoEditRange=null, memoWriteError='', memoLength=null, memoBusy=false;
+const MEMO_PAGE=800, MEMO_SHORT=30000, MEMO_BLOCK=12000;
+function memoStatus(message,failed=false){
+  const node=$('memoStatus');
+  node.textContent=message;
+  node.setAttribute('data-error',failed?'1':'0');
+}
+function adoptMemo(raw){
+  const src=raw||{};
+  memoState=normalizeMemo(src);
+  memoTextRef=typeof src.textRef==='string'&&src.textRef?src.textRef:null;
+  memoUndoRef=typeof src.undoRef==='string'&&src.undoRef?src.undoRef:null;
+  memoDeferred=!!memoTextRef&&typeof src.text!=='string';
+  memoLength=memoDeferred?(Number.isSafeInteger(src.textLength)?src.textLength:null):memoState.text.length;
+  memoStoredText=memoState.text;
+  memoWriteError='';
+  if(!memoDeferred&&memoState.text.length>MEMO_SHORT)memoState.view='pages';
+  renderMemo();
+}
+function memoSnapshot(){
+  if(!memoInitialized||!memoState)return data.personalSettings?.memo||{};
+  const out=normalizeMemo(memoState);
+  if(memoDeferred){delete out.text;out.textRef=memoTextRef;out.textLength=memoLength}
+  return out;
+}
+function compactPreferences(prefs){
+  const p={...prefs,memo:{...prefs.memo}};
+  if(memoTextRef){
+    p.memo.textRef=memoTextRef;
+    p.memo.textLength=memoDeferred||memoStoredText==null?memoLength:memoStoredText.length;
+    delete p.memo.text;
+  }else if(!memoDeferred&&memoState.text!==memoStoredText){
+    p.memo.text=memoStoredText;
+  }
+  if(memoUndoRef)p.memo.undoRef=memoUndoRef;
+  return p;
+}
+function saveMemoPrefs(){
+  const old=data.personalSettings;
+  try{
+    data.personalSettings=compactPreferences(preferenceSnapshot());
+    localStorage.setItem(KEY,JSON.stringify(data));
+    return true;
+  }catch(e){data.personalSettings=old;return false}
+}
+savePreferences=function(){
+  if(saveMemoPrefs())return true;
+  toast('设置未保存，请检查浏览器剩余空间并下载完整备份');
+  return false;
+};
+async function readMemoRef(ref){
+  const text=await memoStorage('get',ref);
+  if(typeof text!=='string')throw Error('找不到本地正文，请从完整备份恢复');
+  return text;
+}
+async function fullSnapshotWithMemo(){
+  const d=snapshot(),m=d.personalSettings.memo;
+  if(m.textRef){
+    m.text=await readMemoRef(m.textRef);
+    delete m.textRef;delete m.textLength;
+  }
+  delete m.undoRef;
+  return d;
+}
+async function exportWithMemo(portable){
+  const button=$(portable?'dmHtml':'dmExportAll');
+  button.disabled=true;
+  try{
+    const backup=await fullSnapshotWithMemo();
+    if(!portable)download(JSON.stringify(backup,null,2),'application/json','全部店铺完整备份.json');
+    else{
+      const payload=JSON.stringify(backup).replace(/</g,'\\u003c');
+      const seed=/<script id="seed" type="application\/json">[\s\S]*?<\/script>/;
+      if(!seed.test(portableShell))throw Error('无法生成便携网页，请改用完整 JSON 备份');
+      const file=portableShell.replace(seed,()=>'<script id="seed" type="application/json">'+payload+'<\/script>');
+      download('<!doctype html>'+file,'text/html;charset=utf-8','跨境利润工作台.html');
+    }
+    $('dataMessage').className='import-success';$('dataMessage').textContent='已生成含完整备忘录的'+(portable?'便携网页':'备份');
+  }catch(err){
+    $('dataMessage').className='import-danger';$('dataMessage').textContent='完整备份未生成。'+err.message;
+  }finally{button.disabled=false}
+}
+function memoBoundary(text,n){
+  n=Math.min(n,text.length);
+  if(n>0&&n<text.length&&/[\uDC00-\uDFFF]/.test(text[n])&&/[\uD800-\uDBFF]/.test(text[n-1]))n--;
+  return n;
+}
+function memoChunks(size=MEMO_PAGE){
+  const text=memoState.text,count=Math.max(1,Math.ceil(text.length/size));
+  return new Proxy({length:count},{get(target,k){
+    if(k==='length')return count;
+    const i=Number(k);
+    if(!Number.isInteger(i)||i<0||i>=count)return undefined;
+    return text.slice(memoBoundary(text,i*size),memoBoundary(text,(i+1)*size));
+  }});
+}
+function memoPageSize(){return memoState.view==='scroll'?MEMO_BLOCK:MEMO_PAGE}
+function memoHasPages(){return memoState.view==='pages'||memoState.text.length>MEMO_SHORT}
+function memoControls(){
+  const busy=memoLoading||memoBusy;
+  for(const id of ['memoClear','memoUndo','memoLoad','memoDownload','memoTxt','memoView','memoText','memoJump'])$(id).disabled=busy;
+  $('memoText').disabled=busy||memoDeferred;
+  $('memoView').disabled=busy||memoDeferred;
+  $('memoClear').disabled=busy||(!memoDeferred&&!memoState.text);
+  $('memoDownload').disabled=busy||(!memoDeferred&&!memoState.text);
+  $('memoLoad').hidden=!memoDeferred;
+  $('memoUndo').hidden=!memoUndoRef;
+}
+function memoDescribe(){
+  if(memoWriteError){memoStatus(memoWriteError,true);return}
+  if(memoLoading){memoStatus('正在读取正文…');return}
+  if(memoBusy){memoStatus('正在保存，请稍候…');return}
+  if(memoDeferred){memoStatus((memoLength==null?'本地正文':memoLength.toLocaleString()+' 字符')+' · 尚未加载');return}
+  memoStatus(memoState.text.length.toLocaleString()+' 字符 · '+(memoState.text===memoStoredText?'已保存':'尚未保存'));
+}
+function renderMemo(){
+  if(!memoState)return;
+  memoRendering=true;memoBounds();
+  const panel=$('memoPanel'),ball=$('memoBall'),reader=$('memoReader'),editor=$('memoText');
+  panel.hidden=memoState.mode!=='open';ball.hidden=memoState.mode!=='ball';
+  Object.assign(panel.style,{left:memoState.x+'px',top:memoState.y+'px',width:memoState.width+'px',height:memoState.height+'px'});
+  Object.assign(ball.style,{left:memoState.ballX+'px',top:memoState.ballY+'px'});
+  $('memoView').value=memoState.view;$('memoFont').value=memoState.font;
+  editor.style.fontSize=reader.style.fontSize=memoState.font+'px';
+  memoControls();memoDescribe();
+  if(panel.hidden){memoRendering=false;return}
+  const large=memoState.text.length>MEMO_SHORT, editing=memoState.view==='edit'&&!memoDeferred;
+  $('memoModeHint').textContent=memoDeferred?'可直接下载或清空，无需显示全文':large?
+    (editing?'仅编辑本页，其他页保留':memoState.view==='scroll'?'分段滚动，每段可翻页':'长文已分页'):'';
+  editor.hidden=!editing;reader.hidden=editing;
+  const paged=!memoDeferred&&memoHasPages(),size=memoPageSize(),pages=memoChunks(size);
+  $('memoPages').hidden=!paged;
+  if(paged){
+    memoState.page=Math.max(0,Math.min(memoState.page,pages.length-1));
+    $('memoJump').max=pages.length;$('memoJump').value=memoState.page+1;
+    $('memoPageCount').textContent='/ '+pages.length+' 页';
+    $('memoPrev').disabled=memoState.page===0;$('memoNext').disabled=memoState.page===pages.length-1;
+  }
+  const visible=memoDeferred?'备忘录已保存在这台设备上。点击“读取正文”查看内容。':paged?pages[memoState.page]:memoState.text;
+  if(editing){
+    const from=paged?memoBoundary(memoState.text,memoState.page*size):0;
+    memoEditRange={from,to:from+visible.length};
+    reader.textContent='';
+    if(editor.value!==visible)editor.value=visible;
+    editor.scrollTop=memoState.editScroll;
+  }else{
+    memoEditRange=null;editor.value='';
+    reader.textContent=visible||'暂无内容，请切换到编辑文字或导入 TXT。';
+    reader.scrollTop=memoState.scroll;
+  }
+  memoRendering=false;
+}
+function queueMemo(){clearTimeout(memoTimer);memoTimer=setTimeout(persistMemo,350)}
+function safeDiscardRef(ref){
+  if(ref&&ref!==memoTextRef&&ref!==memoUndoRef)memoStorage('delete',ref).catch(()=>{});
+}
+function persistMemo(){
+  clearTimeout(memoTimer);
+  if(memoBusy||memoLoading)return Promise.resolve(false);
+  memoSaveChain=memoSaveChain.catch(()=>{}).then(async()=>{
+    try{
+      if(!memoDeferred&&memoState.text!==memoStoredText){
+        const text=memoState.text,key=crypto.randomUUID();
+        await memoStorage('put',key,text);
+        const oldRef=memoTextRef,oldText=memoStoredText;
+        memoTextRef=key;memoStoredText=text;
+        if(!saveMemoPrefs()){
+          memoTextRef=oldRef;memoStoredText=oldText;safeDiscardRef(key);
+          throw Error('浏览器存储空间不足');
+        }
+        safeDiscardRef(oldRef);
+      }else if(!saveMemoPrefs())throw Error('浏览器存储空间不足');
+      memoWriteError='';memoDescribe();return true;
+    }catch(error){
+      memoWriteError='未保存。'+error.message+'。请下载 TXT 或完整备份后再关闭。';
+      memoDescribe();return false;
+    }
+  });
+  return memoSaveChain;
+}
+async function loadMemo(){
+  if(memoBusy||memoLoading||!memoDeferred)return;
+  memoLoading=true;memoControls();memoDescribe();
+  try{
+    const text=await readMemoRef(memoTextRef);
+    memoDeferred=false;memoState.text=memoStoredText=text;memoLength=text.length;
+    if(text.length>MEMO_SHORT&&memoState.view!=='pages'){
+      memoState.page=Math.floor(memoState.page*memoPageSize()/MEMO_PAGE);
+      memoState.view='pages';memoState.scroll=0;
+    }
+    memoWriteError='';
+  }catch(error){memoWriteError='读取失败。'+error.message+'。可重试读取或使用清空。'}
+  finally{memoLoading=false;renderMemo()}
+}
+function changeMemoMode(mode){
+  memoState.mode=mode;renderMemo();persistMemo();
+}
+$('memoOpen').onclick=()=>changeMemoMode('open');
+$('memoMin').onclick=()=>changeMemoMode('ball');
+$('memoClose').onclick=()=>changeMemoMode('closed');
+$('memoLoad').onclick=()=>memoReady=loadMemo();
+$('memoText').oninput=()=>{
+  if(memoDeferred||memoBusy||!memoEditRange)return;
+  const edit=$('memoText').value,{from,to}=memoEditRange;
+  memoState.text=memoState.text.slice(0,from)+edit+memoState.text.slice(to);
+  memoEditRange.to=from+edit.length;
+  if(edit.length>MEMO_SHORT){memoState.view='pages';memoState.page=Math.floor(from/MEMO_PAGE);renderMemo()}
+  memoControls();memoStatus('正在保存…');queueMemo();
+};
 $('memoText').onblur=()=>persistMemo();
-function memoLoadingUI(loading){$('memoText').disabled=loading;$('memoTxt').disabled=loading;$('dataManagerBtn').disabled=loading;$('memoDownload').disabled=loading;if(loading)$('memoStatus').textContent='正在读取本地长文本…'}
-var memoReady=(async()=>{if(memoTextRef&&data.personalSettings?.memo?.text===undefined){memoLoading=true;memoLoadingUI(true);try{const text=await memoStorage('get',memoTextRef);if(typeof text!=='string')throw Error('本地文字记录不存在，请使用备份恢复');memoState.text=text;memoStoredText=text;renderMemo();}catch(e){$('memoStatus').textContent='读取失败：'+e.message;memoLoadingUI(false);$('memoText').disabled=true;$('memoTxt').disabled=true;return false}memoLoading=false;memoLoadingUI(false);return true}if(memoState.text)await persistMemo();return true})();
-$('memoDownload').onclick=()=>download(memoState.text,'text/plain;charset=utf-8','备忘录.txt');
-window.addEventListener('beforeunload',e=>{if(memoLoading||memoState.text!==memoStoredText){e.preventDefault();e.returnValue='';}});
-window.addEventListener('pagehide',()=>persistMemo());
-commitImport=async function(next,restoreUI=false){if(memoLoading)throw Error('备忘录尚未读取完成，请稍后重试');await memoSaveChain;fullyValidate(next);const previous=snapshot();if(!restoreUI)next.personalSettings=previous.personalSettings;const fullPrefs=next.personalSettings||previous.personalSettings;const text=normalizeMemo(fullPrefs.memo).text,key=crypto.randomUUID();await rollbackStore(previous);await memoStorage('put',key,text);const stored={...fullPrefs,memo:{...normalizeMemo(fullPrefs.memo),textRef:key}};delete stored.memo.text;next.personalSettings=stored;try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){await memoStorage('delete',key);throw Error('保存失败，现有数据未改变；请检查浏览器剩余存储空间')}const oldRef=memoTextRef;data=next;memoTextRef=key;memoStoredText=text;revision13++;if(data.activeCountry)$('site').value=data.activeCountry;render();if(restoreUI)restorePreferences(fullPrefs);else memoState.text=text;if(oldRef&&oldRef!==key)memoStorage('delete',oldRef).catch(()=>{});showRates();toast('导入成功，已保存导入前快照')};
+$('memoView').onchange=()=>{
+  const pos=memoState.page*memoPageSize();
+  memoState.view=$('memoView').value;
+  memoState.page=Math.floor(pos/memoPageSize());
+  memoState.scroll=memoState.editScroll=0;renderMemo();persistMemo();
+};
+$('memoFont').onchange=()=>{memoState.font=Math.max(12,Math.min(30,Number($('memoFont').value)||16));renderMemo();persistMemo()};
+$('memoReader').onscroll=()=>{if(!memoRendering&&!memoDeferred&&memoState.mode==='open'&&memoState.view!=='edit'){memoState.scroll=$('memoReader').scrollTop;queueMemo()}};
+$('memoText').onscroll=()=>{if(!memoRendering&&!memoDeferred&&memoState.mode==='open'&&memoState.view==='edit'){memoState.editScroll=$('memoText').scrollTop;queueMemo()}};
+function gotoMemoPage(page){
+  if(memoBusy||memoDeferred)return;
+  memoState.page=Math.min(memoChunks(memoPageSize()).length-1,Math.max(0,Math.floor(page)||0));
+  memoState.scroll=memoState.editScroll=0;
+  renderMemo();persistMemo();
+}
+$('memoPrev').onclick=()=>gotoMemoPage(memoState.page-1);
+$('memoNext').onclick=()=>gotoMemoPage(memoState.page+1);
+$('memoJump').onchange=()=>gotoMemoPage(Number($('memoJump').value)-1);
+for(const [id,delta]of [['memoSmaller',-60],['memoLarger',60]])$(id).onclick=()=>{memoState.width=Math.max(280,memoState.width+delta);memoState.height=Math.max(250,memoState.height+delta);renderMemo();persistMemo()};
+memoDrag($('memoHandle'),false);memoDrag($('memoBall'),true);
+$('memoBall').onclick=e=>{if(e.detail===0)changeMemoMode('open')};
+$('memoDownload').onclick=async()=>{
+  try{const text=memoDeferred?await readMemoRef(memoTextRef):memoState.text;download(text,'text/plain;charset=utf-8','备忘录.txt')}
+  catch(err){memoStatus('未能下载。'+err.message,true)}
+};
+$('memoTxt').onclick=()=>$('memoFile').click();
+async function memoDecodeFile(file,encoding){
+  const decoder=new TextDecoder(encoding,{fatal:true});
+  if(!file.stream)return decoder.decode(await file.arrayBuffer());
+  const r=file.stream().getReader(),pieces=[];
+  try{while(true){const {done,value}=await r.read();if(done)break;pieces.push(decoder.decode(value,{stream:true}))}pieces.push(decoder.decode());return pieces.join('')}
+  finally{r.releaseLock()}
+}
+$('memoFile').onchange=async e=>{
+  if(memoLoading||memoBusy)return;
+  const file=e.target.files[0];if(!file)return;
+  const replace=$('memoImportMode').value==='replace';
+  memoLoading=true;memoControls();memoDescribe();
+  try{
+    if(!/\.txt$/i.test(file.name))throw Error('请选择 TXT 文件');
+    const text=(await memoDecodeFile(file,$('memoEncoding').value||'utf-8')).replace(/^\uFEFF/,'');
+    if(replace&&(memoDeferred||memoState.text)&&!confirm('用选中的 TXT 替换备忘录正文？'))return;
+    const base=replace?'':memoDeferred?await readMemoRef(memoTextRef):memoState.text;
+    memoState.text=base+(base?'\n':'')+text;
+    if(memoDeferred)memoStoredText=null;
+    memoDeferred=false;memoState.page=memoState.scroll=memoState.editScroll=0;memoState.view='pages';
+    memoLoading=false;renderMemo();await persistMemo();
+  }catch(error){memoWriteError='导入失败。'+error.message+'。请检查文件和编码。'}
+  finally{memoLoading=false;e.target.value='';renderMemo()}
+};
 
+async function clearOrRecoverMemo(undo){
+  if(memoBusy||memoLoading)return false;
+  if(undo&&!memoUndoRef)return false;
+  if(!undo&&!memoDeferred&&!memoState.text)return false;
+  if(!confirm(undo?'恢复上次清空前的文字？当前正文将被替换。':'清空当前备忘录的全部正文？可通过“撤销清空”恢复最近一次清空前的内容。'))return false;
+  memoBusy=true;clearTimeout(memoTimer);memoControls();memoDescribe();
+  let created=null;
+  try{
+    await memoSaveChain;
+    const wasRef=memoTextRef,wasUndo=memoUndoRef;
+    let recovered=null;
+    const raw=normalizeMemo(memoState);
+    raw.page=0;raw.editScroll=0;raw.scroll=0;
+    raw.view=undo?'pages':'edit';raw.text='';
+    if(undo){
+      const restored=recovered=await readMemoRef(wasUndo);
+      raw.textRef=wasUndo;raw.textLength=restored.length;delete raw.text;
+    }else{
+      if(wasRef&&(memoDeferred||memoState.text===memoStoredText))raw.undoRef=wasRef;
+      else{
+        created=crypto.randomUUID();
+        await memoStorage('put',created,memoState.text);
+        raw.undoRef=created;
+      }
+    }
+    const prefs=preferenceSnapshot();prefs.memo=raw;
+    localStorage.setItem(KEY,JSON.stringify({...data,personalSettings:prefs}));
+    data.personalSettings=prefs;
+    adoptMemo(raw);
+    if(undo){memoState.text=memoStoredText=recovered;memoDeferred=false;}
+    safeDiscardRef(wasUndo);safeDiscardRef(wasRef);
+    toast(undo?'已恢复备忘录':'已清空备忘录，可撤销');
+    return true;
+  }catch(err){
+    safeDiscardRef(created);
+    memoWriteError='操作未完成，原内容保留。'+err.message;
+    return false;
+  }finally{memoBusy=false;renderMemo()}
+}
+$('memoClear').onclick=()=>clearOrRecoverMemo(false);
+$('memoUndo').onclick=()=>clearOrRecoverMemo(true);
+window.addEventListener('resize',()=>{renderMemo();queueMemo()});
+window.addEventListener('beforeunload',e=>{if(memoBusy||(!memoDeferred&&memoState.text!==memoStoredText)){e.preventDefault();e.returnValue=''}});
+window.addEventListener('pagehide',()=>{if(!memoDeferred&&memoState.text!==memoStoredText)persistMemo()});
+adoptMemo(data.personalSettings?.memo);
+
+commitImport=async function(next,restoreUI=false){
+  if(memoLoading||memoBusy)throw Error('备忘录正在处理，请稍后重试');
+  memoBusy=true;clearTimeout(memoTimer);memoControls();
+  let ref=null;
+  try{
+    await memoSaveChain;
+    fullyValidate(next);
+    const previous=await fullSnapshotWithMemo();
+    const prefs=restoreUI&&next.personalSettings?{...next.personalSettings}:{...previous.personalSettings};
+    if(!prefs.memo||prefs.memo.textRef&&prefs.memo.text===undefined){
+      if(prefs.memo?.textRef&&prefs.memo.textRef!==memoTextRef)throw Error('该备份仅含备忘录引用，请使用完整备份');
+      prefs.memo=previous.personalSettings.memo;
+    }
+    const payload=normalizeMemo(prefs.memo),text=payload.text;
+    const current=previous.personalSettings.memo.text;
+    const oldRef=memoTextRef;
+    await rollbackStore(previous);
+    if(oldRef&&text===current&&(memoDeferred||memoState.text===memoStoredText))ref=oldRef;
+    else if(text){ref=crypto.randomUUID();await memoStorage('put',ref,text)}
+    if(ref){payload.textRef=ref;payload.textLength=text.length;delete payload.text}
+    if(memoUndoRef&&!restoreUI)payload.undoRef=memoUndoRef;
+    if(!restoreUI)Object.assign(prefs,{category:'',family:'',search:''});const stored={...next,personalSettings:{...prefs,memo:payload}};
+    try{localStorage.setItem(KEY,JSON.stringify(stored))}
+    catch(error){safeDiscardRef(ref);throw Error('保存失败，原数据未改变，请检查存储空间')}
+    const oldUndo=memoUndoRef;
+    data=stored;revision13++;rateRequest++;$("refreshRates").disabled=false;if(deskBooted)resetDesk();
+    if(data.activeCountry)$('site').value=data.activeCountry;
+    render();
+    if(restoreUI)restorePreferences(data.personalSettings);
+    else{memoTextRef=ref;if(!memoDeferred)memoStoredText=text}
+    safeDiscardRef(oldRef);safeDiscardRef(oldUndo);
+    showRates();toast('导入成功，已保存导入前快照');
+  }finally{memoBusy=false;memoControls()}
+};
+
+if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{const panel=$('memoPanel');if(panel.hidden||memoRendering)return;const rect=panel.getBoundingClientRect();if(Math.abs(rect.width-memoState.width)<2&&Math.abs(rect.height-memoState.height)<2)return;memoState.width=rect.width;memoState.height=rect.height;memoBounds();panel.style.left=memoState.x+'px';panel.style.top=memoState.y+'px';queueMemo()}).observe($('memoPanel'));}
 var inlineDraft=null,inlineOriginal=null;
 const inlineFields=Object.fromEntries(groups.flatMap(([,fields])=>fields.map(([key,label,type])=>[key,{label,type}])));
 const inlineColumnFields={'产品 / SKU':['name','sku'],'类目':['category'],'产品系列':['family'],'策略':['strategy'],'原价（外币）':['original'],'调整后价格（外币）':['discounted'],'优惠券（外币）':['coupon'],'供货价':['supply'],'头程':['first'],'竞对价（外币）':['competitor'],'出库费（外币）':['operation'],'燃油费（外币）':['fuel'],'物流费（外币）':['logistics']};
@@ -278,11 +669,361 @@ function inlineLock(locked){for(const id of ['site','shopSelect','newShop','coun
 const originalOpenEdit=openEdit;
 openEdit=function(id){if(!id){if(inlineDraft){toast('请先保存或取消当前行');return}return originalOpenEdit(id)}if(inlineDraft){toast('请先保存或取消当前行');return}const p=data.records.find(x=>x.id===id);if(!p)return;inlineDraft=cloneValue(p);inlineOriginal=cloneValue(p);inlineLock(true);render();};
 function inlineCancel(){inlineDraft=null;inlineOriginal=null;inlineLock(false);render()}
-function inlineSave(){if(!inlineDraft)return false;try{const p=cloneValue(inlineDraft);for(const [key,spec]of Object.entries(inlineFields)){if(spec.type==='number'&&(!Number.isFinite(p[key])||p[key]<0))throw Error(spec.label+'必须填写非负数字');if(spec.type==='optional'&&p[key]!=null&&(!Number.isFinite(p[key])||p[key]<0))throw Error(spec.label+'必须是非负数字或留空');if(['sku','name','category'].includes(key)&&!String(p[key]||'').trim())throw Error(spec.label+'不能为空');if(typeof p[key]==='string')p[key]=p[key].trim()}if(p.original<=0)throw Error('原价必须大于0');if((p.coupon??0)>(p.discounted??p.original))throw Error('优惠券不能超过调整后价格');const index=data.records.findIndex(x=>x.id===p.id);if(index<0||JSON.stringify(data.records[index])!==JSON.stringify(inlineOriginal))throw Error('原商品已变化，请取消编辑后重新修改');const next=cloneValue(data);p.manualEdited=true;next.records[index]=p;fullyValidate(next);localStorage.setItem(KEY,JSON.stringify(next));data=next;revision13++;inlineDraft=null;inlineOriginal=null;inlineLock(false);render();toast('已保存该行，利润已重新计算');return true}catch(e){$('inlineError').textContent=e.message;return false}}
+function inlineSave(){if(!inlineDraft)return false;try{const p=cloneValue(inlineDraft);for(const [key,spec]of Object.entries(inlineFields)){if(spec.type==='number'&&(!Number.isFinite(p[key])||p[key]<0))throw Error(spec.label+'必须填写非负数字');if(spec.type==='optional'&&p[key]!=null&&(!Number.isFinite(p[key])||p[key]<0))throw Error(spec.label+'必须是非负数字或留空');if(['sku','name','category'].includes(key)&&!String(p[key]||'').trim())throw Error(spec.label+'不能为空');if(typeof p[key]==='string')p[key]=p[key].trim()}if(p.original<=0)throw Error('原价必须大于0');if((p.coupon??0)>(p.discounted??p.original))throw Error('优惠券不能超过调整后价格');if(!safeName(p.category))throw Error('请更换类目名');const index=data.records.findIndex(x=>x.id===p.id);if(index<0||JSON.stringify(data.records[index])!==JSON.stringify(inlineOriginal))throw Error('原商品已变化，请取消编辑后重新修改');const next=cloneValue(data);p.manualEdited=true;next.records[index]=p;fullyValidate(next);localStorage.setItem(KEY,JSON.stringify(next));data=next;revision13++;inlineDraft=null;inlineOriginal=null;inlineLock(false);render();toast('已保存该行，利润已重新计算');return true}catch(e){$('inlineError').textContent=e.message;return false}}
 const oldTableClick=$('tbody').onclick;
 $('tbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-inline-save'))return inlineSave();if(b.hasAttribute('data-inline-cancel'))return inlineCancel();if(inlineDraft&&b.dataset.delete){toast('请先保存或取消当前行');return}oldTableClick(e)};
 $('inlineNotice').onclick=e=>{const b=e.target.closest('button');if(b?.hasAttribute('data-inline-save'))inlineSave();if(b?.hasAttribute('data-inline-cancel'))inlineCancel()};
 $('tbody').oninput=e=>{const key=e.target.dataset.inlineField;if(!inlineDraft||!key||!inlineFields[key])return;const value=e.target.value,spec=inlineFields[key];inlineDraft[key]=['number','optional'].includes(spec.type)?value===''?null:Number(value):value;const a=calc(inlineDraft),cols=columns();for(const cell of $('tbody').querySelectorAll('[data-inline-result]')){const col=cols[Number(cell.dataset.inlineResult)];if(col)cell.innerHTML=col[1](inlineDraft,a)}$('inlineError').textContent='未保存 · 当前行显示试算结果';};
 $('tbody').onkeydown=e=>{if(!inlineDraft||e.isComposing)return;if(e.key==='Escape'){e.preventDefault();inlineCancel()}else if(e.key==='Enter'&&e.target.dataset.inlineField){e.preventDefault();inlineSave()}};
 window.addEventListener('beforeunload',e=>{if(inlineDraft){e.preventDefault();e.returnValue=''}});
+
+// Prices are in the shop currency. Rate inputs use percentage points (15 = 15%).
+function pricingNumber(value) {
+  if (typeof value === 'string' && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())) value = Number(value);
+  return Number.isFinite(value) ? value : null;
+}
+
+function pricingInputs(p) {
+  if (!p || !Number.isFinite(p.original) || p.original <= 0) return {reason:'请填写大于 0 的原价'};
+  if (![p.discounted ?? p.original, p.coupon ?? 0].every(n => Number.isFinite(n) && n >= 0)
+      || (p.coupon ?? 0) > (p.discounted ?? p.original)) return {reason:'请核对调整后价格和优惠券'};
+  if (![p.supply,p.first,p.operation,p.fuel,p.logistics].every(n => Number.isFinite(n) && n >= 0))
+    return {reason:'请补全供货价、头程和运费，无费用请填 0'};
+  const fees = getFees(p);
+  if (![...feeKeys,'department'].every(k => Number.isFinite(fees[k]) && fees[k] >= 0 && fees[k] <= 100)
+      || !Number.isFinite(fees.affiliateExtra) || fees.affiliateExtra < 0)
+    return {reason:'请核对类目费率和每单额外付费'};
+  const before = calc(p);
+  if (!Number.isFinite(before.rate) || before.rate <= 0) return {reason:'请先设置有效汇率'};
+  if (![before.rmb,before.cost,before.freight,before.extra,before.profit].every(Number.isFinite))
+    return {reason:'金额超出可计算范围'};
+  return {fees,before,reason:''};
+}
+
+function targetQuote(p, targetPct) {
+  const error = reason => ({price:null,netPrice:null,reason});
+  const pct = pricingNumber(targetPct);
+  if (pct === null || pct < 0 || pct >= 100) return error('目标纯利润率应在 0% 至 100% 之间，不含 100%');
+  const {before,fees,reason} = pricingInputs(p);
+  if (reason) return error(reason);
+  // Subtract percentage charges once. All fixed per-order costs are already in RMB.
+  const fixed = before.cost + before.freight + before.extra;
+  const available = 100 - feeKeys.reduce((sum,k) => sum + fees[k],fees.department) - pct;
+  if (available < 0 || (available === 0 && fixed > 0)) return error('目标纯利润率与各项费率合计过高，无法达到');
+  const coupon = p.coupon ?? 0;
+  const required = fixed === 0 ? 0 : fixed / before.rate * (100 / available);
+  const rawCents = (coupon + required) * 100;
+  if (!Number.isFinite(rawCents) || rawCents >= Number.MAX_SAFE_INTEGER-2) return error('所需售价超出可计算范围');
+  // Check adjacent cents against the real profit formula to avoid a spurious extra
+  // cent when a decimal amount sits at an exact boundary in binary arithmetic.
+  const roundingError = Math.min(1e-6, Number.EPSILON * 16 * Math.max(1,rawCents));
+  const start = Math.max(1, Math.ceil(rawCents - roundingError));
+  for (let cents=start; cents<=start+2; cents++) {
+    const price = cents / 100;
+    if (price <= coupon) continue;
+    const result = calc({...p,discounted:price});
+    if (Number.isFinite(result.margin) && result.margin >= pct/100 - 1e-14)
+      return {price,netPrice:result.price,reason:''};
+  }
+  return error('未能核实目标价格，请检查费用和汇率');
+}
+
+function batchQuote(p, mode, value) {
+  const inputs = pricingInputs(p);
+  const before = inputs.before || null;
+  const error = reason => ({next:null,before,after:null,reason});
+  if (inputs.reason) return error(inputs.reason);
+  const n = pricingNumber(value);
+  if (n === null) return error('请填写有效数字');
+  const next = {...p};
+  if (mode === 'target') {
+    const target = targetQuote(p,n);
+    if (target.reason) return error(target.reason);
+    next.discounted = target.price;
+  } else {
+    let amount;
+    if (mode === 'percent') amount = before.adjusted * (1 + n / 100);
+    else if (mode === 'delta') amount = before.adjusted + n;
+    else if (mode === 'coupon') amount = n;
+    else return error('请选择调价方式');
+    if (amount < 0) return error(mode === 'coupon' ? '优惠券不能为负数' : '调整后价格不能为负数');
+    const raw = amount * 100;
+    const cents = Math.round(raw + Math.min(1e-6, Number.EPSILON * Math.max(1,raw) * 4));
+    if (!Number.isSafeInteger(cents)) return error('金额超出可计算范围');
+    if (mode === 'coupon') next.coupon = cents / 100;
+    else if (n !== 0) next.discounted = cents / 100;
+  }
+  if ((next.discounted ?? next.original) <= (next.coupon ?? 0)) return error('券后实收须大于 0，请检查价格和优惠券');
+  const after = calc(next);
+  if (!Number.isFinite(after.profit) || !Number.isFinite(after.margin)) return error('无法计算调价结果，请检查费用和汇率');
+  return {next,before,after,reason:''};
+}
+
+// The overview uses the search/category scope before applying a status filter.
+const desk={scope:'',status:'all',page:0,size:30,selected:new Set(),sort:'default',focus:null};
+const groupLabels={loss:'亏损',low:'未达标',ok:'已达标',missing:'待核对'};
+const scopeKey=()=>shopKey($('site').value,$('shopSelect').value);
+const currency=()=>sites[$('site').value]||'外币';
+function targetOf(key=scopeKey()){
+  const x=data.marginTargets?.[key];return Number.isFinite(x)&&x>=0&&x<100?x:15;
+}
+function marginGroup(a,t){
+  if(Number.isFinite(a.profit)&&a.profit< -1e-8)return 'loss';
+  if(!Number.isFinite(a.margin))return 'missing';
+  return a.margin+1e-14<t/100?'low':'ok';
+}
+function counters(list,t){
+ const totals={loss:0,low:0,ok:0,missing:0};let sum=0,n=0;
+ for(const p of list){const a=calc(p);totals[marginGroup(a,t)]++;if(Number.isFinite(a.margin)){sum+=a.margin;n++}}
+ return {...totals,total:list.length,avg:n?sum/n:null,n};
+}
+function overview(base){
+ const t=targetOf(),z=counters(base,t);
+ $('targetButton').innerHTML=icon('target')+'目标纯利润率 '+t+'% '+icon('pen');
+ $('targetButton').disabled=!!inlineDraft||!currentScope().shop;
+ $('baseCount').textContent='共 '+z.total+' 个 SKU';
+ const strip=Object.keys(groupLabels).map(k=>`<i class="c-${k}" style="width:${100*z[k]/(z.total||1)}%"></i>`).join('');
+ $('monitor').innerHTML=`<button data-group="all" aria-pressed="${desk.status==='all'}" title="查看全部。平均值按可测算 SKU 等权计算"><span>平均纯利润率</span><strong id="margin">${pct(z.avg)}</strong><div class="distribution">${strip}</div><small>${z.n} 个有效利润率 · 全部状态</small></button>`+
+ Object.keys(groupLabels).map(k=>`<button class="metric g-${k}" data-group="${k}" aria-pressed="${desk.status===k}"><span><i class="c-${k}"></i>${groupLabels[k]}</span><strong>${z[k]}<small> 款</small></strong><small>${{loss:'纯利润低于 0',low:'非亏损，低于 '+t+'%',ok:'纯利润率 ≥ '+t+'%',missing:'缺费用、汇率或实收'}[k]}</small></button>`).join('');
+}
+function icon(name){
+ const d={stores:'M3 10v10h18V10M2 10l2-7h16l2 7M7 10V7m10 3V7M9 20v-6h6v6',note:'M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M11 8h5m-5 4h4',theme:'M12 3a9 9 0 1 0 0 18c5 0-3-7 4-7h2c6 0 3-11-6-11ZM7 11h.2M10 7h.2M15 7h.2M18 10h.2',history:'M3 12a9 9 0 1 0 3-6L3 9m0-5v5h5m4-2v6l4 2',data:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0M3 6v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',refresh:'M20 6v6h-6m6 0a8 8 0 1 0-2 6',target:'M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 8-8m-3 0h3v3',pen:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',sliders:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',export:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6',trash:'M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15m-8 4v7m4-7v7'};
+ return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d[name]}"/></svg>`;
+}
+for(const button of document.querySelectorAll('button[data-icon]'))button.insertAdjacentHTML('afterbegin',icon(button.dataset.icon));
+const basicFilter=filtered,oldCols=columns;
+function orderRows(base){
+ const t=targetOf(),mode=$('orderBy').value;
+ const items=desk.status==='all'?base:base.filter(p=>marginGroup(calc(p),t)===desk.status);
+ if(mode==='default'||!mode)return items;
+ if(mode==='sku')return items.sort((a,b)=>a.sku.localeCompare(b.sku,'zh-CN',{numeric:true}));
+ return items.map(p=>{const a=calc(p),q=mode==='gap'?targetQuote(p,t):null;
+   return {p,v:mode==='gap'?(q.reason?null:q.price-a.adjusted):mode==='profit'?a.profit:a.margin}
+ }).sort((a,b)=>a.v==null?(b.v==null?0:1):b.v==null?-1:(mode==='high'||mode==='gap'?-1:1)*(a.v-b.v)).map(x=>x.p);
+}
+filtered=()=>orderRows(basicFilter());
+function compactBadge(a){
+ const delta=Math.abs(a.off||0)<1e-9?'<span class="tag neutral">不变</span>':a.off<0?'<span class="tag up">涨 '+pct(-a.off)+'</span>':'<span class="tag">降 '+pct(a.off)+'</span>';
+ return delta+(a.coupon?'<small>券抵 '+money(a.coupon)+' · 实收 '+money(a.price)+'</small>':'');
+}
+columns=function(){
+ const details=$('details').checked||inlineDraft;
+ const cols=oldCols().filter(([title])=>title!=='类目平台费率'&&(details||!['站点','产品系列','策略'].includes(title)));
+ for(const col of cols){
+  const [k]=col;
+  if(k==='产品 / SKU')col[1]=(p)=>`<div class="idCell"><input aria-label="选择 ${esc(p.sku)}" data-select="${esc(p.id)}" type="checkbox" ${desk.selected.has(p.id)?'checked':''} ${inlineDraft?'disabled':''}><button data-quote="${esc(p.id)}"><strong>${esc(p.name)}</strong><small>${esc(p.sku)}</small></button></div>`;
+  if(k==='调整后价格（外币）')col[1]=(p,a)=>'<strong>'+money(a.adjusted)+'</strong>';
+  if(k==='优惠券（外币）')col[1]=(p,a)=>a.coupon?money(a.coupon):'—';
+  if(k==='价格变动')col[1]=(p,a)=>compactBadge(a);
+  if(k==='纯利润率')col[1]=(p,a)=>`<b class="s-${marginGroup(a,targetOf())}">${pct(a.margin)}</b>`;
+  if(k==='平台费率')col[1]=(p,a)=>`<button class="link-btn" data-fees="${esc(p.category)}">${a.platformRate===null?'待设置':pct(a.platformRate)}</button>`;
+ }
+ cols.splice(cols.findIndex(c=>c[0]==='保本ROI')+1,0,['目标售价',(p,a)=>{
+  const q=targetQuote(p,targetOf());if(q.reason)return `<span class="bad" title="${esc(q.reason)}">待核对</span>`;
+  return `<button class="quote-link" data-quote="${esc(p.id)}" title="按 ${targetOf()}% 纯利润率反推券前价格">${money(q.price)}</button>`;
+ }]);
+ return cols;
+};
+function movePage(id,idx,n,size,action){
+ const pages=Math.max(1,Math.ceil(n/size));
+ $(id).innerHTML=`<span>共 ${n} 项</span><button data-nav="-1" ${idx===0?'disabled':''}>上一页</button><span>${idx+1} / ${pages}</span><button data-nav="1" ${idx>=pages-1?'disabled':''}>下一页</button>`;
+ $(id).hidden=n<=size;
+ $(id).onclick=e=>{const b=e.target.closest('button[data-nav]');if(b&&!b.disabled)action(idx+Number(b.dataset.nav))};
+}
+function refreshSelection(){
+ const n=desk.selected.size,total=desk.rows.length;
+ $('selectionInfo').textContent=n?'已选 '+n+' / '+total+' 款':'';
+ const all=$('selectFiltered');if(all){all.checked=n===total&&n>0;all.indeterminate=n>0&&n<total}
+ $('batchPrice').innerHTML=icon('sliders')+(n?'调价 '+n+' 款':'批量调价');
+ $('batchPrice').disabled=!total||!!inlineDraft;
+}
+function deskRender(){
+ const key=scopeKey();if(key!==desk.scope){desk.scope=key;resetDesk()}
+ const base=basicFilter(),rows=orderRows(base),c=columns();
+ desk.rows=rows;desk.page=Math.min(desk.page,Math.max(0,Math.ceil(rows.length/desk.size)-1));
+ const available=new Set(rows.map(p=>p.id));for(const id of desk.selected)if(!available.has(id))desk.selected.delete(id);
+ overview(base);$('count').textContent=rows.length+' 款'+(desk.status==='all'?'':' · '+groupLabels[desk.status]);
+ const titleMap={'调整后价格（外币）':'调整后价','优惠券（外币）':'优惠券','券后售价RMB':'实收 ¥','纯利润RMB':'纯利润 ¥','产品部手续费':'商品部手续费'};
+ $('thead').innerHTML='<tr>'+c.map(([k],i)=>'<th>'+(i?'':'<input id="selectFiltered" type="checkbox" aria-label="全选筛选结果，含其他页" title="全选筛选结果，含其他页"> ')+(titleMap[k]||esc(k))+(k==='调整后价格（外币）'||k==='目标售价'?' <small>'+esc(currency())+'</small>':'')+'</th>').join('')+'<th>操作</th></tr>';
+ const pageRows=rows.slice(desk.page*desk.size,(desk.page+1)*desk.size);
+ $('tbody').innerHTML=pageRows.map(p=>{
+ if(inlineDraft?.id===p.id)return inlineRow(c);
+ const a=calc(p),k=marginGroup(a,targetOf());
+ return `<tr class="row-${k}">${c.map(col=>'<td>'+col[1](p,a)+'</td>').join('')}<td><button class="link-btn" data-quote="${esc(p.id)}">试算</button><button class="link-btn" data-edit="${esc(p.id)}">修改</button><button class="row-delete" data-delete="${esc(p.id)}" aria-label="删除 ${esc(p.sku)}" title="删除商品">${icon('trash')}</button></td></tr>`;
+ }).join('');
+ const none=!countryRecords().length;
+ $('empty').classList.toggle('hide',rows.length>0);
+ $('empty').querySelector('h2').textContent=none?'从第一款商品开始':'没有符合筛选条件的商品';
+ $('emptyMessage').textContent=none?'选择国家，新建店铺添加商品，或从数据管理导入店铺文件。':'试试其他利润状态，或重置筛选查看本店全部商品。';
+ $('emptyAdd').hidden=!none||!currentScope().shop;$('emptyImport').textContent=none?'数据管理':'重置筛选';
+ $('emptyImport').onclick=()=>none?$('dataManagerBtn').click():$('clearFilters').click();
+ $('undoPrice').hidden=!data.priceUndo?.[key];
+ movePage('pager',desk.page,rows.length,desk.size,n=>{if(!inlineDraft){desk.page=n;deskRender();$('gridScroll').scrollTop=0}});
+ refreshSelection();
+ for(const btn of document.querySelectorAll('#monitor button,#pager button,#selectFiltered,#targetButton,#allStores,#undoPrice,#clearFilters,#orderBy,#tbody [data-quote],#tbody [data-edit],#tbody [data-delete]')){
+  if(btn.closest('#monitor,#pager,#tbody')||btn.id==='selectFiltered'){if(inlineDraft)btn.disabled=true}
+  else btn.disabled=!!inlineDraft||btn.id==='targetButton'&&!currentScope().shop;
+ }
+ $('gridScroll').classList.toggle('editing',!!inlineDraft);
+}
+function resetDesk(){desk.page=0;desk.selected.clear();desk.status='all'}
+$('monitor').onclick=e=>{const b=e.target.closest('[data-group]');if(!b||inlineDraft)return;const k=b.dataset.group;resetDesk();desk.status=k;deskRender();$('gridScroll').scrollTop=0};
+for(const id of ['search','category','family'])$(id).addEventListener(id==='search'?'input':'change',()=>{resetDesk();$('gridScroll').scrollTop=0},true);
+$('orderBy').onchange=()=>{desk.page=0;deskRender();$('gridScroll').scrollTop=0};
+$('clearFilters').onclick=()=>{resetDesk();for(const id of ['search','category','family'])$(id).value='';$('orderBy').value='default';render();savePreferences()};
+$('thead').onchange=e=>{if(e.target.id!=='selectFiltered'||inlineDraft)return;desk.selected=new Set(e.target.checked?desk.rows.map(p=>p.id):[]);deskRender()};
+$('tbody').onchange=e=>{if(!e.target.dataset.select||inlineDraft)return;const id=e.target.dataset.select;if(e.target.checked)desk.selected.add(id);else desk.selected.delete(id);refreshSelection()};
+const tableClicks=$('tbody').onclick;
+$('tbody').onclick=e=>{const quote=e.target.closest('[data-quote]');if(quote){if(!inlineDraft)openQuote(desk.rows.filter(p=>p.id===quote.dataset.quote));return}return tableClicks(e)};
+document.addEventListener('click',e=>{if(!e.target.closest('.scope-part')&&!$('countryPicker').hidden){$('countryPicker').hidden=true;$('countryPickerBtn').setAttribute('aria-expanded','false')}});
+function writeDesk(next){
+ fullyValidate(next);localStorage.setItem(KEY,JSON.stringify(next));data=next;revision13++;
+}
+$('targetButton').onclick=()=>{
+ $('targetContext').textContent=currentScope().country+' / '+currentScope().shop+' · 目标纯利润率（%）';
+ $('targetErr').textContent='';$('targetInput').value=targetOf();$('targetDialog').showModal()
+};
+$('targetForm').onsubmit=e=>{
+ e.preventDefault();const n=pricingNumber($('targetInput').value);
+ try{if(n==null||n<0||n>=100)throw Error('目标应为 0 至 99.99 之间的数字');
+ const next={...data,marginTargets:{...data.marginTargets,[scopeKey()]:n}};writeDesk(next);$('targetDialog').close();resetDesk();render();toast('本店目标已更新，商品售价未变')}catch(e){$('targetErr').textContent=e.message}
+};
+function storeView(){
+ const q=$('storeQuery').value.trim().toLowerCase(),out=[];desk.stores=[];
+ const all=new Map();for(const p of data.records){const k=shopKey(p.site,p.shop);if(!all.has(k))all.set(k,[]);all.get(k).push(p)}
+ for(const [country,shops]of Object.entries(data.shops))for(const shop of shops){
+ const key=shopKey(country,shop),list=all.get(key)||[];
+ if(q&&![country,shop,sites[country],...list.map(x=>x.sku)].some(s=>s?.toLowerCase().includes(q)))continue;
+ const t=targetOf(key),z=counters(list,t);
+ const idx=desk.stores.push({country,shop})-1;out.push(`<tr><td><button class="link-btn" data-store="${idx}">${esc(shop)}</button></td><td>${esc(country)} · ${esc(sites[country])}</td><td>${z.total}</td><td>${pct(z.avg)}</td><td>${t}%</td><td class="good">${z.ok}</td><td class="bad">${z.loss}</td><td>${z.missing}</td></tr>`);
+ }
+ $('storesList').innerHTML=out.length?'<table><thead><tr><th>店铺</th><th>国家 / 币种</th><th>商品</th><th>平均纯利润率</th><th>目标</th><th>达标</th><th>亏损</th><th>待核对</th></tr></thead><tbody>'+out.join('')+'</tbody></table>':'暂无匹配店铺';
+}
+$('allStores').onclick=()=>{$('storeQuery').value='';storeView();$('storeDialog').showModal()};
+$('storeQuery').oninput=storeView;
+$('storesList').onclick=e=>{const b=e.target.closest('[data-store]');if(!b)return;const {country,shop}=desk.stores[+b.dataset.store];data.activeShops[country]=shop;$('storeDialog').close();resetDesk();selectCountry(country);savePreferences()};
+
+
+let trial=null;
+function productBreakdown(p){
+ const a=calc(p),q=targetQuote(p,0),t=targetQuote(p,targetOf());
+ const parts=[['供货与头程',a.cost],['平台费用',a.platform],['商品部',a.fee],['运费',a.freight],['额外付费',a.extra],['纯利润',a.profit]];
+ const colors=['#4879da','#8670ce','#e8a759','#54a9ca','#bb8095',a.profit<0?'#d54e5b':'#129174'];
+ const sum=parts.reduce((s,[,v])=>s+Math.max(0,v||0),0)||1;
+ const bar=a.profit==null?'':`<div class="distribution costbar">${parts.map(([,v],i)=>`<i style="width:${Math.max(0,v)/sum*100}%;background:${colors[i]}"></i>`).join('')}</div>`;
+ return `<article class="breakdown"><div class="summary-pair"><span>保本售价 <b>${money(q.price)} ${esc(currency())}</b></span><span>${targetOf()}% 目标售价 <b>${money(t.price)} ${esc(currency())}</b></span><span>当前券后实收 <b>¥ ${money(a.rmb)}</b></span></div>
+ ${bar}<div class="parts">${parts.map(([k,v],i)=>`<span><i style="background:${colors[i]}"></i>${k} <b class="${i===5&&v<0?'bad':''}">${money(v)}</b></span>`).join('')}</div><small>各项费用与利润以人民币计。保本和目标售价均为保留现有优惠券时的券前价。</small></article>`;
+}
+function latestRows(ids){
+ const lookup=new Map(countryRecords().map(p=>[p.id,p]));
+ return ids.map(id=>lookup.get(id)).filter(Boolean);
+}
+function inputStamp(rows){return JSON.stringify([scopeKey(),rows.map(p=>[p,getFees(p),effectiveRate(p)])])}
+function openQuote(items,source='单款'){
+ if(!items.length||inlineDraft)return;
+ trial={ids:items.map(p=>p.id),key:scopeKey(),page:0,stamp:inputStamp(items),items};
+ $('priceTitle').textContent=items.length===1?items[0].name+' · '+items[0].sku:'批量调价试算';
+ $('priceScope').textContent=[currentScope().country,currentScope().shop,source+' '+items.length+' 款','价格单位 '+currency()].join('   /   ');
+ $('oneProduct').innerHTML=items.length===1?productBreakdown(items[0]):'';
+ $('priceMode').value='target';$('priceValue').value=targetOf();$('raiseOnly').checked=true;
+ simulate();$('priceDialog').showModal();$('priceDialog').querySelector('.formbody').scrollTop=0;
+}
+$('batchPrice').onclick=()=>openQuote(desk.rows.filter(p=>desk.selected.size===0||desk.selected.has(p.id)),desk.selected.size?'勾选商品':'全部筛选结果');
+$('priceMode').onchange=()=>{
+ const mode=$('priceMode').value;
+ $('priceValue').value=mode==='target'?targetOf():'';
+ simulate();$('priceValue').focus()
+};
+$('priceDialog').addEventListener('close',()=>{trial=null});
+$('priceValue').oninput=simulate;$('raiseOnly').onchange=simulate;
+function computeTrial(p,mode,value,only){
+ const out=batchQuote(p,mode,value);
+ if(!out.reason&&only&&mode==='target'&&out.before.margin!=null&&out.before.margin+1e-14>=Number(value)/100){
+  out.next={...p};out.after=out.before;
+ }
+ const changed=!out.reason&&(out.after.adjusted!==out.before.adjusted||out.after.coupon!==out.before.coupon);
+ return {...out,changed,p}
+}
+function simulate(){
+ if(!trial)return;
+ const m=$('priceMode').value,v=$('priceValue').value,cur=currency();
+ $('valueLabel').textContent={target:'目标纯利润率（%）',percent:'价格变动（%）',delta:'增减金额（'+cur+'）',coupon:'新优惠券（'+cur+'）'}[m];
+ $('raiseOnlyWrap').hidden=m!=='target';
+ $('priceTip').textContent={target:'反推券前最低售价，向上取到 0.01。取消勾选后，超过目标的商品也可能降价。',percent:'按当前调整后价增减，填 5 涨价 5%，填 -5 降价 5%。保留优惠券。',delta:'在当前调整后价上加减外币金额，降价请填负数。保留优惠券。',coupon:'覆盖每单抵扣金额，填 0 取消优惠券。调整后价格保持不变。'}[m];
+ const plans=trial.items.map(p=>computeTrial(p,m,v,$('raiseOnly').checked));
+ trial.options=JSON.stringify([m,v,$('raiseOnly').checked]);trial.plans=plans;trial.page=0;
+ trial.changes=plans.filter(x=>x.changed);trial.bad=plans.filter(x=>x.reason);
+ const lower=trial.changes.filter(x=>x.after.price<x.before.price).length;
+ const lose=plans.filter(x=>x.after?.profit< -1e-8).length;
+ $('simulateSummary').innerHTML=`<b>将修改 ${trial.changes.length} 款</b><span>实收降低 ${lower} 款</span><span class="${lose?'bad':''}">试算后亏损 ${lose} 款</span><span>保持不变 ${plans.length-trial.changes.length-trial.bad.length} 款</span>`;
+ $('simError').textContent=trial.bad.length?trial.bad.length+' 款无法试算，请先修正或取消勾选。':'';
+ $('applyPrices').textContent='确认修改 '+trial.changes.length+' 款';
+ $('applyPrices').disabled=!!trial.bad.length||!trial.changes.length;
+ trial.plans.sort((a,b)=>Number(!!b.reason)-Number(!!a.reason));
+ renderPlanPage();
+}
+function renderPlanPage(){
+ const plans=trial.plans,idx=trial.page;
+ const pair=(a,b,fmt=money)=>`<small>${fmt(a)}</small><b>${fmt(b)}</b>`;
+ $('simRows').innerHTML=`<table><thead><tr><th>商品 / SKU<small>上行为当前值，下行为试算值</small></th><th>调整后价</th><th>优惠券</th><th>券后实收</th><th>纯利润 ¥</th><th>纯利润率</th><th>保本 ROI</th><th>处理</th></tr></thead><tbody>${plans.slice(idx*25,idx*25+25).map(({p,before:b,after:a,changed,reason})=>{
+ const cells=reason?`<td class="bad" colspan="7">${esc(reason)}</td>`:`<td>${pair(b.adjusted,a.adjusted)}</td><td>${pair(b.coupon,a.coupon)}</td><td>${pair(b.price,a.price)}</td><td class="${a.profit<0?'bad':''}">${pair(b.profit,a.profit)}</td><td>${pair(b.margin,a.margin,pct)}</td><td>${pair(b.roi,a.roi)}</td><td>${changed?(a.price>b.price?'实收上升':'实收降低'):'不变'}</td>`;
+ return `<tr><td>${esc(p.name)}<small>${esc(p.sku)}</small></td>${cells}</tr>`
+ }).join('')}</tbody></table>`;
+ movePage('simPages',idx,plans.length,25,n=>{trial.page=n;renderPlanPage();$('simRows').scrollTop=0})
+}
+function assertTrial(){
+ if(!trial||trial.stamp!==inputStamp(latestRows(trial.ids))||trial.options!==JSON.stringify([$('priceMode').value,$('priceValue').value,$('raiseOnly').checked]))throw Error('商品、费率或汇率已变化。请关闭后重新试算。')
+}
+$('applyPrices').onclick=()=>{
+ try{
+ assertTrial();if(!trial.changes.length||trial.bad.length)return;
+ const next=cloneValue(data),map=new Map(trial.changes.map(x=>[x.p.id,x])),undo=[];
+ for(const p of next.records){
+ const quote=map.get(p.id);if(!quote)continue;
+ const fields=$('priceMode').value==='coupon'?'coupon':'discounted';
+ const val=quote.next[fields];
+ undo.push({id:p.id,sku:p.sku,field:fields,old:p[fields]??null,now:val});p[fields]=val;p.manualEdited=true;
+ }
+ if(undo.length!==map.size)throw Error('商品记录数变化，请重新试算');
+ next.priceUndo={...next.priceUndo,[trial.key]:{at:Date.now(),rows:undo}};
+ writeDesk(next);$('priceDialog').close();resetDesk();render();toast('已修改 '+undo.length+' 款，可撤销本店最近一次调价');
+ }catch(e){$('simError').textContent='未保存。'+e.message}
+};
+function undoCheck(){
+ const key=scopeKey(),job=data.priceUndo?.[key],byId=new Map(countryRecords().map(x=>[x.id,x]));
+ if(!job||!Array.isArray(job.rows)||!job.rows.length)return false;
+ return job.rows.every(x=>{const p=byId.get(x.id);return p&&['discounted','coupon'].includes(x.field)&&p.sku===x.sku&&p[x.field]===x.now&&(x.old===null||Number.isFinite(x.old)&&x.old>=0)})
+}
+$('undoPrice').onclick=()=>{
+ const job=data.priceUndo[scopeKey()],ok=undoCheck();
+ $('undoText').textContent=ok?currentScope().shop+' 在 '+new Date(job.at).toLocaleString('zh-CN')+' 修改了 '+job.rows.length+' 款商品。将恢复本次修改前的价格或优惠券。':'商品已被修改或移除，无法安全撤销。';
+ $('undoConfirm').disabled=!ok;$('undoDialog').showModal()
+};
+$('undoConfirm').onclick=()=>{
+ try{
+ if(!undoCheck())throw Error('原商品已变化，无法安全撤销');
+ const key=scopeKey(),next=cloneValue(data),byId=new Map(next.records.map(p=>[p.id,p]));
+ for(const x of next.priceUndo[key].rows)byId.get(x.id)[x.field]=x.old;
+ delete next.priceUndo[key];writeDesk(next);$('undoDialog').close();resetDesk();render();toast('已撤销本店上一次调价')
+ }catch(e){$('undoText').textContent=e.message}
+};
+$('simCsv').onclick=()=>{
+ try{assertTrial();
+ const out=[['国家','店铺','类目','SKU','商品名称','币种','汇率','调价方式','试算输入','调整后价_前','调整后价_后','优惠券_前','优惠券_后','实收_前','实收_后','纯利润RMB_前','纯利润RMB_后','纯利润率_前','纯利润率_后','保本ROI_前','保本ROI_后','说明']];
+ for(const {p,before:b,after:a,changed,reason} of trial.plans)out.push([p.site,p.shop,p.category,p.sku,p.name,currency(),b?.rate,$('priceMode').selectedOptions[0].textContent,Number($('priceValue').value),b?.adjusted,a?.adjusted,b?.coupon,a?.coupon,b?.price,a?.price,b?.profit,a?.profit,pct(b?.margin),pct(a?.margin),b?.roi,a?.roi,reason||(changed?'拟修改':'无变化')]);
+ const cell=v=>'"'+String(typeof v==='string'&&/^[=+@\-\t\r]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"';
+ download('\uFEFF'+out.map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8',currentScope().shop+'_调价试算.csv')
+ }catch(e){$('simError').textContent=e.message}
+};
+showRates=function(message=''){
+ const c=$('site').value,cur=sites[c],shop=$('shopSelect').value,cfg=fxSetting(data,c,shop),fixed=cfg.mode==='fixed',rate=effectiveRate({site:c,shop}),meta=data.rateMetaByCurrency?.[cur]||{};
+ const price=rate?'1 '+cur+' = ¥'+Number(rate).toFixed(4):'汇率待设置';
+ const detail=fixed?'店铺固定汇率':message.includes('失败')?(rate?'更新失败，沿用上次汇率':'暂无报价，请设固定汇率'):message.includes('正在')?'正在更新':meta.date?'参考汇率':'尚未获取最新报价';
+ $('rateStatus').textContent=cur?[price,detail,(!fixed&&meta.date)||''].filter(Boolean).join('  ·  '):'当前地区未指定币种';
+ $('rateStatus').title=[meta.source,meta.fetchedAt&&new Date(meta.fetchedAt).toLocaleString('zh-CN')].filter(Boolean).join(' · ');
+ $('refreshRates').hidden=fixed;$('ratesBtn').disabled=!shop;
+};
+deskBooted=true;
+render();showRates();
+
 </script></html>
